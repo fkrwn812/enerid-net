@@ -233,7 +233,7 @@ def nav(active, up):
 
 
 def page(title, description, canonical, body, active, up, og_type="website",
-         extra_head="", page_class=""):
+         extra_head="", page_class="", robots="index,follow"):
     head = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -243,7 +243,7 @@ def page(title, description, canonical, body, active, up, og_type="website",
 <meta name="description" content="%(desc)s">
 <link rel="canonical" href="%(canonical)s">
 <link rel="alternate" type="application/rss+xml" title="ENERiD Insights" href="%(up)sfeed.xml">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="%(robots)s">
 <meta property="og:site_name" content="ENERiD Insights">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
@@ -283,6 +283,7 @@ def page(title, description, canonical, body, active, up, og_type="website",
         "extra": extra_head,
         "page_class": page_class,
         "cssv": CSS_VERSION,
+        "robots": robots,
         "nav": nav(active, up),
         "dateline": datetime.now().strftime("%A, %-d %B %Y"),
     }
@@ -662,8 +663,7 @@ def build_404():
             '%s</div></main>\n' % NOT_FOUND)
     return page("Page not found — ENERiD Insights",
                 "The page you asked for is not on enerid.net.",
-                SITE_URL + "/404.html", body, "", "",
-                extra_head='<meta name="robots" content="noindex,follow">')
+                SITE_URL + "/404.html", body, "", "", robots="noindex,follow")
 
 
 def main():
