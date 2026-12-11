@@ -542,6 +542,12 @@ h1, h2, h3, h4 {
   font-weight: 400;
   color: var(--navy);
 }
+
+@media (max-width: 360px) {
+  .lockup { gap: 7px; }
+  .lockup-mark { height: 28px; }
+  .lockup-suffix { font-size: 27px; }
+}
 .foot-note { font-size: 12.5px; line-height: 1.6; color: var(--mute); max-width: 30em; margin: 0; }
 .foot-head {
   margin: 0 0 12px;
@@ -587,6 +593,7 @@ h1, h2, h3, h4 {
   .lockup-mark { height: 32px; }
   .lockup-suffix { font-size: 31px; }
   .tagline { font-size: 8.5px; letter-spacing: 0.2em; }
+  .section-head::before { width: 38px; }
   .nav .wrap { justify-content: flex-start; gap: 0 22px; overflow-x: auto; flex-wrap: nowrap; }
   .nav a { white-space: nowrap; font-size: 10px; }
   .lead { padding: 30px 0 6px; }
