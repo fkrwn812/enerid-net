@@ -243,7 +243,7 @@ def page(title, description, canonical, body, active, up, og_type="website",
 <link rel="icon" href="%(up)sassets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="%(up)sassets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="%(up)sassets/apple-touch-icon.png">
-<link rel="stylesheet" href="%(up)sassets/style.css">
+<link rel="stylesheet" href="%(up)sassets/style.css?v=brand-2026-12">
 %(extra)s
 </head>
 <body class="%(page_class)s">
