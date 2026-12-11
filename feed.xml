@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>ENERiD Insights</title>
+  <link>https://enerid.net/</link>
+  <description>Global Solar, Clean Energy &amp; Policy Intelligence</description>
+  <language>en</language>
+  <atom:link href="https://enerid.net/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Solar&#x27;s First Down Year in Two Decades Is a China Story</title>
+    <link>https://enerid.net/posts/solar-first-down-year-china-2026.html</link>
+    <guid>https://enerid.net/posts/solar-first-down-year-china-2026.html</guid>
+    <pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Policy &amp; Grid</category>
+    <description>Installations are forecast to fall to about 612 GW in 2026 — the first contraction in more than twenty years. The forecasters agree on the direction and disagree sharply on the depth, and that gap matters more to suppliers than to developers.</description>
+  </item>
+  <item>
+    <title>Data Centres Are Rewriting the Clean-Power Contract</title>
+    <link>https://enerid.net/posts/data-centre-demand-corporate-ppa-market.html</link>
+    <guid>https://enerid.net/posts/data-centre-demand-corporate-ppa-market.html</guid>
+    <pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
+    <category>PPA &amp; RE100</category>
+    <description>BloombergNEF expects data-centre electricity use to more than double by 2030. The procurement that follows will not look like the corporate PPAs of the past decade.</description>
+  </item>
+  <item>
+    <title>Asia&#x27;s Certificate Markets Are Becoming Contract Markets. Korea Just Set the Date.</title>
+    <link>https://enerid.net/posts/korea-rec-deadline-asia-certificate-markets.html</link>
+    <guid>https://enerid.net/posts/korea-rec-deadline-asia-certificate-markets.html</guid>
+    <pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Global Brief</category>
+    <description>New self-consumption solar in Korea loses access to tradable certificates on 1 January. Owners have until 31 December to file, and the filing rules are stricter than the deadline suggests.</description>
+  </item>
+  <item>
+    <title>The Price Floor That Now Governs America&#x27;s Solar Imports</title>
+    <link>https://enerid.net/posts/section-232-solar-tariffs-module-price-floor.html</link>
+    <guid>https://enerid.net/posts/section-232-solar-tariffs-module-price-floor.html</guid>
+    <pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Solar &amp; Tech</category>
+    <description>Since 4 December, modules entering the United States have carried a 15 per cent duty and a $0.38-per-watt minimum import price. The floor, rather than the tariff, is what changes the market.</description>
+  </item>
+</channel>
+</rss>

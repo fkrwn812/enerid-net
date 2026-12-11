@@ -1,0 +1,680 @@
+#!/usr/bin/env python3
+"""
+ENERiD Insights — static site builder.
+
+Reads Markdown files from posts/ and writes the whole site:
+    index.html, category/*.html, posts/*.html, about.html, contact.html,
+    privacy-policy.html, 404.html, sitemap.xml, feed.xml, robots.txt
+
+Run from this directory:  python3 build.py
+"""
+
+import html
+import json
+import os
+import re
+from datetime import datetime, timezone
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+POSTS_DIR = os.path.join(ROOT, "posts")
+
+SITE_URL = "https://enerid.net"
+SITE_NAME = "ENERiD Insights"
+TAGLINE = "Global Solar, Clean Energy &amp; Policy Intelligence"
+
+CATEGORIES = [
+    ("solar", "Solar &amp; Tech",
+     "Modules, inverters, storage and the economics of building solar."),
+    ("policy", "Policy &amp; Grid",
+     "Regulation, markets, transmission and the rules that decide project returns."),
+    ("ppa", "PPA &amp; RE100",
+     "Corporate procurement, contracts and the route to clean power."),
+    ("global", "Global Brief",
+     "Project and market briefings from Korea and beyond."),
+]
+CAT_MAP = {slug: name for slug, name, _ in CATEGORIES}
+CAT_DESC = {slug: desc for slug, _, desc in CATEGORIES}
+
+
+# --------------------------------------------------------------------------
+# Front matter and Markdown
+# --------------------------------------------------------------------------
+
+def parse_front_matter(text):
+    meta, body = {}, text
+    if text.startswith("---"):
+        end = text.find("\n---", 3)
+        if end != -1:
+            block = text[3:end].strip("\n")
+            body = text[end + 4:].lstrip("\n")
+            key = None
+            for line in block.splitlines():
+                if not line.strip():
+                    continue
+                if line.startswith("  ") and line.strip().startswith("- ") and key:
+                    if not isinstance(meta.get(key), list):
+                        meta[key] = []
+                    meta[key].append(line.strip()[2:].strip().strip('"'))
+                elif ":" in line:
+                    key, value = line.split(":", 1)
+                    key = key.strip()
+                    value = value.strip().strip('"')
+                    meta[key] = value
+    return meta, body
+
+
+def inline(text):
+    t = html.escape(text, quote=False)
+    t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)",
+               lambda m: '<a href="%s">%s</a>' % (m.group(2), m.group(1)), t)
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", t)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    return t
+
+
+def markdown(text):
+    out, lines, i = [], text.split("\n"), 0
+    while i < len(lines):
+        line = lines[i]
+        stripped = line.strip()
+
+        if not stripped:
+            i += 1
+            continue
+
+        # ::: note Title  ...  :::
+        if stripped.startswith("::: note"):
+            label = stripped[len("::: note"):].strip()
+            block, i = [], i + 1
+            while i < len(lines) and lines[i].strip() != ":::":
+                block.append(lines[i])
+                i += 1
+            i += 1
+            inner = markdown("\n".join(block))
+            out.append('<aside class="note"><p class="note-label">%s</p>%s</aside>'
+                       % (inline(label), inner))
+            continue
+
+        # table
+        if stripped.startswith("|") and i + 1 < len(lines) and re.match(
+                r"^\|[\s:\-|]+\|$", lines[i + 1].strip()):
+            rows, i = [], i
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+                rows.append(cells)
+                i += 1
+            head, body_rows = rows[0], rows[2:]
+            t = ['<table><thead><tr>']
+            t += ["<th>%s</th>" % inline(c) for c in head]
+            t.append("</tr></thead><tbody>")
+            for r in body_rows:
+                t.append("<tr>" + "".join("<td>%s</td>" % inline(c) for c in r) + "</tr>")
+            t.append("</tbody></table>")
+            out.append("".join(t))
+            continue
+
+        # headings
+        m = re.match(r"^(#{2,4})\s+(.*)$", stripped)
+        if m:
+            level = len(m.group(1))
+            out.append("<h%d>%s</h%d>" % (level, inline(m.group(2)), level))
+            i += 1
+            continue
+
+        # blockquote
+        if stripped.startswith("> "):
+            block = []
+            while i < len(lines) and lines[i].strip().startswith("> "):
+                block.append(lines[i].strip()[2:])
+                i += 1
+            out.append('<blockquote><p>%s</p></blockquote>'
+                       % inline(" ".join(block)))
+            continue
+
+        # unordered list
+        if re.match(r"^[-*]\s+", stripped):
+            items = []
+            while i < len(lines) and re.match(r"^[-*]\s+", lines[i].strip()):
+                items.append(inline(re.sub(r"^[-*]\s+", "", lines[i].strip())))
+                i += 1
+            out.append("<ul>" + "".join("<li>%s</li>" % x for x in items) + "</ul>")
+            continue
+
+        # ordered list
+        if re.match(r"^\d+\.\s+", stripped):
+            items = []
+            while i < len(lines) and re.match(r"^\d+\.\s+", lines[i].strip()):
+                items.append(inline(re.sub(r"^\d+\.\s+", "", lines[i].strip())))
+                i += 1
+            out.append("<ol>" + "".join("<li>%s</li>" % x for x in items) + "</ol>")
+            continue
+
+        # horizontal rule
+        if stripped in ("---", "***"):
+            out.append('<hr class="rule">')
+            i += 1
+            continue
+
+        # paragraph
+        para = [stripped]
+        i += 1
+        while i < len(lines) and lines[i].strip() and not re.match(
+                r"^(#{2,4}\s|[-*]\s|\d+\.\s|\||> |::: |---$|\*\*\*$)", lines[i].strip()):
+            para.append(lines[i].strip())
+            i += 1
+        out.append("<p>%s</p>" % inline(" ".join(para)))
+
+    return "\n".join(out)
+
+
+# --------------------------------------------------------------------------
+# Content
+# --------------------------------------------------------------------------
+
+def load_posts():
+    posts = []
+    for name in sorted(os.listdir(POSTS_DIR)):
+        if not name.endswith(".md"):
+            continue
+        with open(os.path.join(POSTS_DIR, name), encoding="utf-8") as f:
+            meta, body = parse_front_matter(f.read())
+        post = {
+            "title": meta.get("title", ""),
+            "slug": meta.get("slug", name[:-3]),
+            "category": meta.get("category", "global"),
+            "date": meta.get("date", "2026-12-11"),
+            "dek": meta.get("dek", ""),
+            "author": meta.get("author", "ENERiD Editorial Desk"),
+            "featured": str(meta.get("featured", "")).lower() == "true",
+            "sources": meta.get("sources", []),
+            "body": markdown(body),
+            "words": len(body.split()),
+        }
+        post["reading"] = max(2, round(post["words"] / 200))
+        post["category_name"] = CAT_MAP.get(post["category"], "Global Brief")
+        posts.append(post)
+    posts.sort(key=lambda p: (p["date"], p["featured"]), reverse=True)
+    return posts
+
+
+def pretty_date(iso):
+    dt = datetime.strptime(iso, "%Y-%m-%d")
+    return "%s %d %s" % (dt.strftime("%A"), dt.day, dt.strftime("%B %Y"))
+
+
+def short_date(iso):
+    dt = datetime.strptime(iso, "%Y-%m-%d")
+    return "%d %s %s" % (dt.day, dt.strftime("%B"), dt.year)
+
+
+# --------------------------------------------------------------------------
+# Templates
+# --------------------------------------------------------------------------
+
+def nav(active, up):
+    items = ['<a href="%sindex.html"%s>Home</a>' %
+             (up, ' class="on"' if active == "home" else "")]
+    for slug, name, _ in CATEGORIES:
+        cls = ' class="on"' if active == slug else ""
+        items.append('<a href="%scategory/%s.html"%s>%s</a>' % (up, slug, cls, name))
+    return "\n".join(items)
+
+
+def page(title, description, canonical, body, active, up, og_type="website",
+         extra_head="", page_class=""):
+    head = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%(title)s</title>
+<meta name="description" content="%(desc)s">
+<link rel="canonical" href="%(canonical)s">
+<link rel="alternate" type="application/rss+xml" title="ENERiD Insights" href="%(up)sfeed.xml">
+<meta name="robots" content="index,follow">
+<meta property="og:site_name" content="ENERiD Insights">
+<meta property="og:title" content="%(title)s">
+<meta property="og:description" content="%(desc)s">
+<meta property="og:type" content="%(og_type)s">
+<meta property="og:url" content="%(canonical)s">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="%(up)sassets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="%(up)sassets/style.css">
+%(extra)s
+</head>
+<body class="%(page_class)s">
+<a class="skip" href="#content">Skip to content</a>
+<div class="topbar">
+  <div class="wrap">
+    <p class="dateline">%(dateline)s &nbsp;·&nbsp; Seoul</p>
+    <p class="toplinks"><a href="%(up)sabout.html">About</a><a href="%(up)scontact.html">Contact</a><a href="%(up)sfeed.xml">RSS</a></p>
+  </div>
+</div>
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="%(up)sindex.html">ENERiD <span>Insights</span></a>
+    <p class="tagline">Global Solar, Clean Energy &amp; Policy Intelligence</p>
+  </div>
+</header>
+<nav class="nav"><div class="wrap">%(nav)s</div></nav>
+""" % {
+        "title": html.escape(title, quote=False),
+        "desc": html.escape(description, quote=True),
+        "canonical": canonical,
+        "og_type": og_type,
+        "up": up,
+        "extra": extra_head,
+        "page_class": page_class,
+        "nav": nav(active, up),
+        "dateline": datetime.now().strftime("%A, %-d %B %Y"),
+    }
+
+    foot = """
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <p class="foot-mark">ENERiD <span>Insights</span></p>
+        <p class="foot-note">%(tagline)s. Published by ENERiD Co., Ltd., a solar and clean-energy company based in the Republic of Korea.</p>
+      </div>
+      <div class="foot-col">
+        <p class="foot-head">Sections</p>
+        <a href="%(up)scategory/solar.html">Solar &amp; Tech</a>
+        <a href="%(up)scategory/policy.html">Policy &amp; Grid</a>
+        <a href="%(up)scategory/ppa.html">PPA &amp; RE100</a>
+        <a href="%(up)scategory/global.html">Global Brief</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-head">The Publication</p>
+        <a href="%(up)sabout.html">About ENERiD Insights</a>
+        <a href="%(up)scontact.html">Contact &amp; enquiries</a>
+        <a href="%(up)sprivacy-policy.html">Privacy policy</a>
+        <a href="%(up)sfeed.xml">RSS feed</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-head">ENERiD Co., Ltd.</p>
+        <a href="https://www.enerid.kr" rel="noopener">enerid.kr</a>
+        <p class="foot-plain">Rooftop solar development, permitting and RE100 advisory.</p>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 ENERiD Co., Ltd. All rights reserved. Reproduction without permission is prohibited.</p>
+  </div>
+</footer>
+</body>
+</html>
+""" % {"tagline": TAGLINE, "up": up}
+
+    return head + body + foot
+
+
+def byline(post):
+    return ('<p class="byline">By %s<span class="sep">|</span>%s'
+            '<span class="sep">|</span>%d min read</p>'
+            % (post["author"], short_date(post["date"]), post["reading"]))
+
+
+# --------------------------------------------------------------------------
+# Builders
+# --------------------------------------------------------------------------
+
+def build_index(posts):
+    if not posts:
+        raise SystemExit("No posts found in posts/.")
+    lead = posts[0]
+    rest = posts[1:]
+
+    latest = "".join(
+        '<li><a href="posts/%s.html"><span class="kicker">%s</span>'
+        '<span class="latest-head">%s</span></a></li>'
+        % (p["slug"], p["category_name"], p["title"]) for p in rest)
+
+    lead_html = """
+<main id="content">
+<section class="lead">
+  <div class="wrap lead-grid">
+    <article class="lead-main">
+      <p class="kicker"><a href="category/%(cat)s.html">%(catname)s</a></p>
+      <h1 class="lead-head"><a href="posts/%(slug)s.html">%(title)s</a></h1>
+      <p class="lead-dek">%(dek)s</p>
+      <p class="meta">%(author)s<span class="sep">|</span>%(date)s</p>
+      <p class="lead-link"><a href="posts/%(slug)s.html">Read the full story</a></p>
+    </article>
+    <aside class="lead-side">
+      <p class="side-head">Latest</p>
+      <ul class="latest">%(latest)s</ul>
+      <div class="side-foot">
+        <p class="side-head">Follow</p>
+        <p class="side-text"><a href="feed.xml">RSS feed</a> &nbsp;·&nbsp; <a href="https://www.enerid.kr" rel="noopener">ENERiD</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+""" % {
+        "cat": lead["category"], "catname": lead["category_name"],
+        "slug": lead["slug"], "title": lead["title"], "dek": lead["dek"],
+        "author": lead["author"], "date": short_date(lead["date"]),
+        "latest": latest or "<li>More stories will appear here.</li>",
+    }
+
+    # section blocks
+    blocks = []
+    for slug, name, desc in CATEGORIES:
+        items = [p for p in posts if p["category"] == slug and p["slug"] != lead["slug"]]
+        if not items:
+            continue
+        cards = "".join(
+            '<article class="card"><p class="kicker">%s</p>'
+            '<h3 class="card-head"><a href="posts/%s.html">%s</a></h3>'
+            '<p class="card-dek">%s</p>'
+            '<p class="meta">%s</p></article>'
+            % (short_date(p["date"]), p["slug"], p["title"], p["dek"], p["author"])
+            for p in items[:4])
+        blocks.append("""
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>%s</h2><p>%s</p><a class="more" href="category/%s.html">All stories</a></div>
+    <div class="cards%s">%s</div>
+  </div>
+</section>
+""" % (name, desc, slug, " single" if len(items) == 1 else "", cards))
+
+    mission = """
+<section class="mission">
+  <div class="wrap">
+    <p>ENERiD Insights reports on the business of solar and clean energy: the markets that set module prices, the policies that set project schedules, and the contracts that decide what a plant earns over its life. Written for developers, owners and investors who have to make the numbers work.</p>
+  </div>
+</section>
+"""
+
+    body = lead_html + "".join(blocks) + mission + "</main>"
+    desc = ("ENERiD Insights — independent reporting on global solar, clean energy "
+            "markets, grid policy and corporate procurement.")
+    return page("ENERiD Insights — Global Solar, Clean Energy & Policy Intelligence",
+                desc, SITE_URL + "/", body, "home", "")
+
+
+def build_article(post, posts):
+    sources = ""
+    if post["sources"]:
+        items = []
+        for s in post["sources"]:
+            parts = [x.strip() for x in s.split("|")]
+            title = parts[0]
+            url = parts[1] if len(parts) > 1 else ""
+            label = re.sub(r"^https?://(www\.)?", "", url).split("/")[0] if url else ""
+            items.append('<li>%s<a href="%s" rel="noopener nofollow">%s</a></li>'
+                         % (inline(title) + (" — " if url else ""), url, label))
+        sources = ('<section class="sources"><h2>Sources</h2><ul>%s</ul></section>'
+                   % "".join(items))
+
+    related = [p for p in posts if p["category"] == post["category"]
+               and p["slug"] != post["slug"]][:3]
+    if len(related) < 2:
+        related += [p for p in posts if p["slug"] != post["slug"]
+                    and p not in related][:2]
+    rel = "".join('<li><a href="%s.html">%s</a><span>%s</span></li>'
+                  % (p["slug"], p["title"], p["category_name"]) for p in related)
+
+    body = """
+<main id="content" class="article-page">
+<article class="wrap narrow">
+  <header class="art-head">
+    <p class="kicker"><a href="../category/%(cat)s.html">%(catname)s</a></p>
+    <h1>%(title)s</h1>
+    <p class="art-dek">%(dek)s</p>
+    <p class="byline">By %(author)s<span class="sep">|</span>%(date)s<span class="sep">|</span>%(reading)d min read</p>
+  </header>
+  <div class="art-body">
+%(body)s
+  </div>
+  %(sources)s
+  <section class="related"><h2>More from ENERiD Insights</h2><ul>%(related)s</ul></section>
+</article>
+</main>
+""" % {
+        "cat": post["category"], "catname": post["category_name"],
+        "title": post["title"], "dek": post["dek"], "author": post["author"],
+        "date": short_date(post["date"]), "reading": post["reading"],
+        "body": post["body"], "sources": sources, "related": rel,
+    }
+
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "NewsArticle",
+        "headline": post["title"],
+        "description": post["dek"],
+        "datePublished": post["date"],
+        "author": {"@type": "Organization", "name": post["author"]},
+        "publisher": {"@type": "Organization", "name": "ENERiD Co., Ltd."},
+        "mainEntityOfPage": "%s/posts/%s.html" % (SITE_URL, post["slug"]),
+    }
+    extra = ('<script type="application/ld+json">%s</script>'
+             % json.dumps(ld, ensure_ascii=False))
+    return page("%s — ENERiD Insights" % post["title"], post["dek"],
+                "%s/posts/%s.html" % (SITE_URL, post["slug"]),
+                body, post["category"], "../", "article", extra)
+
+
+def build_category(slug, name, desc, posts):
+    items = [p for p in posts if p["category"] == slug]
+    if items:
+        rows = "".join(
+            '<li class="row"><p class="row-meta">%s</p>'
+            '<h2><a href="../posts/%s.html">%s</a></h2>'
+            '<p class="row-dek">%s</p></li>'
+            % (short_date(p["date"]), p["slug"], p["title"], p["dek"])
+            for p in items)
+        listing = '<ul class="rows">%s</ul>' % rows
+    else:
+        listing = ('<p class="empty">This section opens shortly. '
+                   'The first reports are being prepared by the editorial desk.</p>')
+
+    body = """
+<main id="content" class="section-page">
+<div class="wrap narrow">
+  <header class="sec-head">
+    <p class="kicker">Section</p>
+    <h1>%s</h1>
+    <p class="sec-dek">%s</p>
+  </header>
+  %s
+</div>
+</main>
+""" % (name, desc, listing)
+    return page("%s — ENERiD Insights" % re.sub("&amp;", "&", name),
+                re.sub("<[^>]+>", "", desc),
+                "%s/category/%s.html" % (SITE_URL, slug), body, slug, "../")
+
+
+def build_simple(slug_title, title, description, inner):
+    body = ('\n<main id="content" class="static-page"><div class="wrap narrow">'
+            '<header class="sec-head"><p class="kicker">%s</p><h1>%s</h1></header>'
+            '%s</div></main>\n' % (slug_title, title, inner))
+    return page("%s — ENERiD Insights" % title, description,
+                "%s/%s.html" % (SITE_URL, slug_title.lower()), body, "", "")
+
+
+def build_sitemap(posts):
+    urls = [SITE_URL + "/", SITE_URL + "/about.html", SITE_URL + "/contact.html",
+            SITE_URL + "/privacy-policy.html"]
+    urls += ["%s/category/%s.html" % (SITE_URL, s) for s, _, _ in CATEGORIES]
+    urls += ["%s/posts/%s.html" % (SITE_URL, p["slug"]) for p in posts]
+    items = "".join("  <url><loc>%s</loc></url>\n" % u for u in urls)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + items + "</urlset>\n")
+
+
+def build_feed(posts):
+    entries = []
+    for p in posts[:20]:
+        link = "%s/posts/%s.html" % (SITE_URL, p["slug"])
+        pub = datetime.strptime(p["date"], "%Y-%m-%d").replace(
+            hour=9, tzinfo=timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+        entries.append(
+            "  <item>\n"
+            "    <title>%s</title>\n"
+            "    <link>%s</link>\n"
+            "    <guid>%s</guid>\n"
+            "    <pubDate>%s</pubDate>\n"
+            "    <category>%s</category>\n"
+            "    <description>%s</description>\n"
+            "  </item>\n"
+            % (html.escape(p["title"]), link, link, pub,
+               html.escape(re.sub("&amp;", "&", p["category_name"])),
+               html.escape(p["dek"])))
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+            "<channel>\n"
+            "  <title>ENERiD Insights</title>\n"
+            "  <link>%s/</link>\n"
+            "  <description>Global Solar, Clean Energy &amp; Policy Intelligence</description>\n"
+            "  <language>en</language>\n"
+            '  <atom:link href="%s/feed.xml" rel="self" type="application/rss+xml"/>\n'
+            "%s</channel>\n</rss>\n"
+            % (SITE_URL, SITE_URL, "".join(entries)))
+
+
+# --------------------------------------------------------------------------
+# Static pages
+# --------------------------------------------------------------------------
+
+ABOUT = """
+<p class="standfirst">ENERiD Insights is the editorial publication of ENERiD Co., Ltd., a solar and clean-energy company working with factories, logistics centres and landowners across the Republic of Korea.</p>
+
+<h2>What we publish</h2>
+<p>We write about the business of building and financing clean energy: the module and inverter markets that set project costs, the grid and permitting rules that set project schedules, and the contracting arrangements — PPAs, RE100 procurement and certificate markets — that decide what a project earns over its life.</p>
+<p>Our readers are developers, asset owners, corporate energy buyers and investors who work in Korea and across Asia. We aim to explain a rule or a market shift precisely enough that a reader can act on it, and briefly enough to be read before a meeting.</p>
+
+<h2>How we work</h2>
+<p>Every factual report names its source. Where a figure is an estimate, a projection or a draft rule subject to change, we say so in the text rather than after it. Analysis is labelled as analysis. We do not publish claims we cannot attribute, and we correct errors openly.</p>
+<p>ENERiD Insights is editorially separate from the advisory work of ENERiD Co., Ltd. The publication does not accept payment for coverage, and companies we advise are not given favourable treatment in our reporting.</p>
+
+<h2>About ENERiD Co., Ltd.</h2>
+<p>ENERiD advises and develops rooftop solar projects for industrial and logistics sites in Korea. Its work covers site assessment and yield modelling, permitting and interconnection, roof leasing, and corporate renewable procurement through PPAs and RE100. The company also supports public-sector solar programmes and policy consultation.</p>
+<p>Company website: <a href="https://www.enerid.kr" rel="noopener">www.enerid.kr</a></p>
+
+<h2>The desk</h2>
+<p>ENERiD Insights is written and edited by the ENERiD editorial desk in Seoul. It is published in English for an international readership; Korean-language project enquiries are handled through the company website.</p>
+"""
+
+CONTACT = """
+<p class="standfirst">Questions about a story, a correction, or a project in Korea: we read everything that reaches the desk.</p>
+
+<h2>Project and commercial enquiries</h2>
+<p>For rooftop solar development, permitting, roof leasing or corporate PPA and RE100 advisory, please use the consultation form on the ENERiD company website. Enquiries sent there reach the project team directly.</p>
+<p><a class="btn-line" href="https://www.enerid.kr" rel="noopener">Open the ENERiD enquiry page</a></p>
+
+<h2>Editorial desk</h2>
+<p>For corrections, rights requests, or comments on a published article, write to the editorial desk through the same enquiry page and mark your message <em>for the Insights desk</em>. We aim to reply to editorial correspondence within three working days.</p>
+
+<h2>What we can help with</h2>
+<ul>
+<li>Clarifying a rule, deadline or figure reported in an article</li>
+<li>Requesting a correction or a right of reply</li>
+<li>Suggesting a topic or sharing market data for verification</li>
+</ul>
+<p class="small">ENERiD Insights does not publish sponsored articles, and we cannot offer investment advice on individual projects.</p>
+"""
+
+PRIVACY = """
+<p class="standfirst">This policy explains what information this website collects, how it is used, and the choices available to readers. It applies to enerid.net and is published by ENERiD Co., Ltd.</p>
+
+<h2>Information we collect</h2>
+<p>ENERiD Insights is a static publication. We do not require registration and we do not ask readers to submit personal information to read an article. Two kinds of information may nonetheless be collected:</p>
+<ul>
+<li><strong>Technical information</strong> recorded automatically by our hosting provider and web server, such as IP address, browser type, referring page and the time of a request. This is used to keep the site available and secure, and to understand aggregate traffic.</li>
+<li><strong>Information you choose to send us</strong>, such as the contents of an email or an enquiry submitted through the ENERiD website. We use it only to answer you.</li>
+</ul>
+
+<h2>Cookies and similar technologies</h2>
+<p>This site itself does not set advertising or tracking cookies. Cookies may be set by third-party services described below when they are loaded on a page. You can block or delete cookies in your browser settings; the articles remain readable if you do.</p>
+
+<h2>Third-party advertising (Google AdSense)</h2>
+<p>We may use Google AdSense to display advertising. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visits to this site and/or other sites on the internet.</p>
+<p>Users may opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" rel="noopener nofollow">Google Ads Settings</a>. Alternatively, users can opt out of a third-party vendor's use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="noopener nofollow">aboutads.info</a>. Where required by law, we ask for consent before advertising cookies are set, and readers in the European Economic Area, the United Kingdom and Switzerland are shown a consent notice that allows them to refuse personalised advertising.</p>
+<p>Third-party vendors and ad networks may also collect information about your visits to this and other sites in order to provide advertisements about goods and services of interest to you. We do not control those cookies; their use is governed by the privacy policies of the relevant providers.</p>
+
+<h2>Analytics</h2>
+<p>We may use privacy-respecting analytics to measure aggregate readership — pages viewed, referring sources and country. These measurements are reported to us in aggregate and are not used to identify individual readers.</p>
+
+<h2>Legal basis and your rights</h2>
+<p>Where data protection law applies, we rely on legitimate interests to keep the site secure and to understand aggregate readership, and on consent where required for advertising cookies. Depending on where you live, you may have the right to request access to, correction of, or deletion of personal information we hold about you, to object to its processing, or to withdraw consent. To exercise any of these rights, contact the editorial desk through the ENERiD website.</p>
+
+<h2>Data retention and sharing</h2>
+<p>Server logs are retained only as long as needed for security and diagnostics. Correspondence is kept for as long as needed to handle the matter and any legal obligation that follows. We do not sell personal information. We share it only with service providers that operate the site and its advertising, or where the law requires it.</p>
+
+<h2>Children</h2>
+<p>This publication is intended for a professional readership and is not directed at children under 16. We do not knowingly collect personal information from children.</p>
+
+<h2>International readers</h2>
+<p>The site is operated from the Republic of Korea and served through a global content delivery network, so technical information may be processed in other countries by our hosting and advertising providers.</p>
+
+<h2>Changes to this policy</h2>
+<p>If this policy changes, the revised version will be published on this page with a new effective date.</p>
+
+<p class="small">Effective date: 11 December 2026. Controller: ENERiD Co., Ltd., Republic of Korea.</p>
+"""
+
+NOT_FOUND = """
+<main id="content" class="static-page"><div class="wrap narrow">
+<header class="sec-head"><p class="kicker">404</p><h1>Page not found</h1></header>
+<p class="standfirst">The page you asked for is not here. It may have moved, or the address may be mistyped.</p>
+<p><a class="btn-line" href="/index.html">Return to the front page</a></p>
+</div></main>
+"""
+
+
+def main():
+    posts = load_posts()
+
+    with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
+        f.write(build_index(posts))
+
+    os.makedirs(os.path.join(ROOT, "posts"), exist_ok=True)
+    for p in posts:
+        with open(os.path.join(ROOT, "posts", p["slug"] + ".html"), "w",
+                  encoding="utf-8") as f:
+            f.write(build_article(p, posts))
+
+    os.makedirs(os.path.join(ROOT, "category"), exist_ok=True)
+    for slug, name, desc in CATEGORIES:
+        with open(os.path.join(ROOT, "category", slug + ".html"), "w",
+                  encoding="utf-8") as f:
+            f.write(build_category(slug, name, desc, posts))
+
+    pages = {
+        "about": ("About", "About ENERiD Insights",
+                  "ENERiD Insights is the editorial publication of ENERiD Co., Ltd.",
+                  ABOUT),
+        "contact": ("Contact", "Contact &amp; enquiries",
+                    "Contact ENERiD Insights and ENERiD Co., Ltd.", CONTACT),
+        "privacy-policy": ("Privacy", "Privacy policy",
+                           "How enerid.net handles information, cookies and advertising.",
+                           PRIVACY),
+    }
+    for slug, (kicker, title, desc, inner) in pages.items():
+        with open(os.path.join(ROOT, slug + ".html"), "w", encoding="utf-8") as f:
+            f.write(build_simple(kicker, title, desc, markdown(inner)))
+
+    with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
+        f.write(NOT_FOUND)
+
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(build_sitemap(posts))
+
+    with open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8") as f:
+        f.write(build_feed(posts))
+
+    with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE_URL)
+
+    with open(os.path.join(ROOT, "CNAME"), "w", encoding="utf-8") as f:
+        f.write("enerid.net\n")
+
+    print("Built %d articles, %d category pages." % (len(posts), len(CATEGORIES)))
+
+
+if __name__ == "__main__":
+    main()
