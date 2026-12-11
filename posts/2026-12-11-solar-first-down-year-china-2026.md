@@ -34,7 +34,7 @@ Ask three respected forecasters how big the 2026 market will be and you get thre
 | Forecaster | 2026 view | What is being counted |
 | --- | --- | --- |
 | SolarPower Europe (June 2026) | 612 GW, −8% | Installations, medium scenario |
-| BloombergNEF (reported October 2026) | 584 GW DC | Installations |
+| BloombergNEF (reported December 2026) | 584 GW DC | Installations |
 | InfoLink Consulting (December 2026) | 509 GW DC, −26% | Module demand |
 
 InfoLink's number is the most pessimistic, and it describes something different: demand for modules rather than capacity connected to the grid. That distinction matters commercially. A gap of this size usually reflects timing as much as appetite — modules are shipped ahead of installation, and the inventories built during a record year are drawn down before new orders are placed. A developer deciding whether to sign a supply agreement this quarter should know which of these three figures the seller is quoting.

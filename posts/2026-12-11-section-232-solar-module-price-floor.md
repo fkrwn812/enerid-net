@@ -54,7 +54,7 @@ Four practical points follow from the new regime.
 - **Document origin, not just price.** The duty depends on where the polysilicon came from and where each stage was processed, not on the country of the final shipment.
 - **Check the certification route.** Entries without a minimum-price certification pay the full floor as a specific duty, which is a cash-flow event before it is a margin one.
 - **Model the stack.** Anti-dumping and countervailing duties still apply on top; total landed cost is the only number worth comparing.
-- **Expect the guidance to move.** The measure is three months old, annex headings have already been corrected once, and onshoring exemptions will be tested case by case.
+- **Expect the guidance to move.** The measure is three months old, filing instructions are still being refined by CBP, and onshoring exemptions will be tested case by case.
 
 ## A floor by another name
 
