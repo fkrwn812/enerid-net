@@ -651,12 +651,19 @@ PRIVACY = """
 """
 
 NOT_FOUND = """
-<main id="content" class="static-page"><div class="wrap narrow">
-<header class="sec-head"><p class="kicker">404</p><h1>Page not found</h1></header>
 <p class="standfirst">The page you asked for is not here. It may have moved, or the address may be mistyped.</p>
 <p><a class="btn-line" href="/index.html">Return to the front page</a></p>
-</div></main>
 """
+
+
+def build_404():
+    body = ('\n<main id="content" class="static-page"><div class="wrap narrow">'
+            '<header class="sec-head"><p class="kicker">404</p><h1>Page not found</h1></header>'
+            '%s</div></main>\n' % NOT_FOUND)
+    return page("Page not found — ENERiD Insights",
+                "The page you asked for is not on enerid.net.",
+                SITE_URL + "/404.html", body, "", "",
+                extra_head='<meta name="robots" content="noindex,follow">')
 
 
 def main():
@@ -692,7 +699,7 @@ def main():
             f.write(build_simple(kicker, title, desc, inner))
 
     with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
-        f.write(NOT_FOUND)
+        f.write(build_404())
 
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(build_sitemap(posts))
