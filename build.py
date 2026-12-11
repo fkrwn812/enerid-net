@@ -9,6 +9,7 @@ Reads Markdown files from posts/ and writes the whole site:
 Run from this directory:  python3 build.py
 """
 
+import hashlib
 import html
 import json
 import os
@@ -34,6 +35,15 @@ CATEGORIES = [
 ]
 CAT_MAP = {slug: name for slug, name, _ in CATEGORIES}
 CAT_DESC = {slug: desc for slug, _, desc in CATEGORIES}
+
+
+def _asset_version(name):
+    """Short content hash, so a changed stylesheet is never served from cache."""
+    with open(os.path.join(ROOT, "assets", name), "rb") as fh:
+        return hashlib.sha1(fh.read()).hexdigest()[:8]
+
+
+CSS_VERSION = _asset_version("style.css")
 
 
 # --------------------------------------------------------------------------
@@ -243,7 +253,7 @@ def page(title, description, canonical, body, active, up, og_type="website",
 <link rel="icon" href="%(up)sassets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="%(up)sassets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="%(up)sassets/apple-touch-icon.png">
-<link rel="stylesheet" href="%(up)sassets/style.css?v=brand-2026-12">
+<link rel="stylesheet" href="%(up)sassets/style.css?v=%(cssv)s">
 %(extra)s
 </head>
 <body class="%(page_class)s">
@@ -272,6 +282,7 @@ def page(title, description, canonical, body, active, up, og_type="website",
         "up": up,
         "extra": extra_head,
         "page_class": page_class,
+        "cssv": CSS_VERSION,
         "nav": nav(active, up),
         "dateline": datetime.now().strftime("%A, %-d %B %Y"),
     }

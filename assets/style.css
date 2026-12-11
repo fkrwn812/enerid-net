@@ -85,13 +85,13 @@ main { flex: 1 0 auto; }
 .lockup {
   display: inline-flex;
   align-items: baseline;
-  gap: 13px;
+  gap: 15px;
   color: var(--ink);
 }
 .lockup-mark { height: 46px; width: auto; }
 .lockup-suffix {
   font-family: var(--serif);
-  font-size: 48px;
+  font-size: 45px;
   line-height: 0.9;
   font-weight: 400;
   font-style: italic;
@@ -221,9 +221,19 @@ h1, h2, h3, h4 {
   grid-template-columns: auto 1fr auto;
   align-items: baseline;
   gap: 20px;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--navy);
   padding-top: 12px;
   margin-bottom: 26px;
+  position: relative;
+}
+.section-head::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 54px;
+  height: 2px;
+  background: var(--gold);
 }
 .section-head h2 {
   margin: 0;
@@ -232,15 +242,6 @@ h1, h2, h3, h4 {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   font-weight: 700;
-}
-.section-head h2::after {
-  content: "";
-  display: inline-block;
-  width: 22px;
-  height: 2px;
-  margin-left: 12px;
-  vertical-align: 4px;
-  background: var(--gold);
 }
 .section-head p {
   margin: 0;
@@ -528,14 +529,14 @@ h1, h2, h3, h4 {
 .foot-mark {
   display: inline-flex;
   align-items: baseline;
-  gap: 6px;
+  gap: 7px;
   text-decoration: none;
   margin: 0 0 12px;
 }
-.foot-mark img { height: 24px; width: auto; }
+.foot-mark img { height: 22px; width: auto; }
 .foot-mark span {
   font-family: var(--serif);
-  font-size: 22px;
+  font-size: 21px;
   line-height: 0.9;
   font-style: italic;
   font-weight: 400;
@@ -583,7 +584,7 @@ h1, h2, h3, h4 {
   .toplinks a { margin: 0 14px 0 0; }
   .masthead { padding: 24px 0 18px; }
   .lockup { gap: 9px; }
-  .lockup-mark { height: 33px; }
+  .lockup-mark { height: 32px; }
   .lockup-suffix { font-size: 31px; }
   .tagline { font-size: 8.5px; letter-spacing: 0.2em; }
   .nav .wrap { justify-content: flex-start; gap: 0 22px; overflow-x: auto; flex-wrap: nowrap; }
