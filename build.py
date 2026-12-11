@@ -261,7 +261,7 @@ def page(title, description, canonical, body, active, up, og_type="website",
 <div class="topbar">
   <div class="wrap">
     <p class="dateline">%(dateline)s &nbsp;·&nbsp; Seoul</p>
-    <p class="toplinks"><a href="%(up)sabout.html">About</a><a href="%(up)scontact.html">Contact</a><a href="%(up)sfeed.xml">RSS</a></p>
+    <p class="toplinks"><a href="%(up)sabout.html">About</a><a href="%(up)scontact.html">Contact</a><a href="%(up)sfeed.xml">RSS</a><a class="brandlink" href="https://www.enerid.kr" target="_blank" rel="noopener noreferrer" aria-label="ENERiD company website, enerid.kr (opens in a new tab)">ENERiD.KR<span class="arw" aria-hidden="true">&#8599;</span></a></p>
   </div>
 </div>
 <header class="masthead">

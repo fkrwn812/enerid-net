@@ -79,6 +79,31 @@ main { flex: 1 0 auto; }
 .toplinks a { margin-left: 18px; }
 .toplinks a:hover { color: var(--ink); }
 
+/* Standout link to the company site, keeping the hairline editorial tone. */
+.toplinks a.brandlink {
+  display: inline-block;
+  margin-left: 22px;
+  padding: 4px 10px 3px;
+  border: 1px solid var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.toplinks a.brandlink .arw {
+  margin-left: 5px;
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 1;
+  vertical-align: 1px;
+}
+.toplinks a.brandlink:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
 /* --------------------------------------------------------------- masthead */
 
 .masthead { text-align: center; padding: 30px 0 22px; }
@@ -588,6 +613,7 @@ h1, h2, h3, h4 {
   .wrap { padding: 0 20px; }
   .topbar .wrap { flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px 20px; }
   .toplinks a { margin: 0 14px 0 0; }
+  .toplinks a.brandlink { margin: 8px 14px 2px 0; }
   .masthead { padding: 24px 0 18px; }
   .lockup { gap: 9px; }
   .lockup-mark { height: 32px; }
