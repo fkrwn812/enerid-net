@@ -241,6 +241,8 @@ def page(title, description, canonical, body, active, up, og_type="website",
 <meta property="og:url" content="%(canonical)s">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="%(up)sassets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="%(up)sassets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="%(up)sassets/apple-touch-icon.png">
 <link rel="stylesheet" href="%(up)sassets/style.css">
 %(extra)s
 </head>
@@ -254,7 +256,10 @@ def page(title, description, canonical, body, active, up, og_type="website",
 </div>
 <header class="masthead">
   <div class="wrap">
-    <a class="wordmark" href="%(up)sindex.html">ENERiD <span>Insights</span></a>
+    <a class="lockup" href="%(up)sindex.html" aria-label="ENERiD Insights">
+      <img class="lockup-mark" src="%(up)sassets/enerid-wordmark.png" alt="ENERiD" width="241" height="46">
+      <span class="lockup-suffix">Insights</span>
+    </a>
     <p class="tagline">Global Solar, Clean Energy &amp; Policy Intelligence</p>
   </div>
 </header>
@@ -276,7 +281,9 @@ def page(title, description, canonical, body, active, up, og_type="website",
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <p class="foot-mark">ENERiD <span>Insights</span></p>
+        <a class="foot-mark" href="%(up)sindex.html" aria-label="ENERiD Insights">
+          <img src="%(up)sassets/enerid-wordmark.png" alt="ENERiD" width="126" height="24"><span>Insights</span>
+        </a>
         <p class="foot-note">%(tagline)s. Published by ENERiD Co., Ltd., a solar and clean-energy company based in the Republic of Korea.</p>
       </div>
       <div class="foot-col">

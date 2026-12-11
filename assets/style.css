@@ -1,7 +1,9 @@
 /* ------------------------------------------------------------------
    ENERiD Insights
-   Editorial stylesheet. White paper, ink text, hairline rules,
-   one restrained accent (deep navy). No gradients, no shadows.
+   Editorial stylesheet. White paper, ink text, hairline rules.
+   Brand palette from the ENERiD logotype: navy #121d38 for structure
+   and links, the logotype's gold #f4b546 used only as a fine accent.
+   No gradients, no shadows.
    ------------------------------------------------------------------ */
 
 :root {
@@ -12,8 +14,8 @@
   --faint: #8a8a8a;
   --line: #d9d7d2;
   --line-soft: #e8e6e1;
-  --navy: #17304d;
-  --forest: #20452f;
+  --navy: #121d38;
+  --gold: #f4b546;
   --paper: #ffffff;
   --paper-tint: #faf8f4;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
@@ -30,7 +32,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  border-top: 3px solid var(--ink);
+  border-top: 3px solid var(--navy);
   background: var(--paper);
   color: var(--body);
   font-family: var(--sans);
@@ -62,7 +64,7 @@ main { flex: 1 0 auto; }
 
 /* ---------------------------------------------------------------- topbar */
 
-.topbar { border-bottom: 1px solid var(--line-soft); }
+.topbar { border-bottom: 1px solid var(--gold); }
 .topbar .wrap {
   display: flex; align-items: center; justify-content: space-between;
   gap: 16px; min-height: 38px;
@@ -79,21 +81,22 @@ main { flex: 1 0 auto; }
 
 /* --------------------------------------------------------------- masthead */
 
-.masthead { text-align: center; padding: 34px 0 22px; }
-.wordmark {
-  display: inline-block;
-  font-family: var(--serif);
-  font-size: 45px;
-  line-height: 1;
-  letter-spacing: -0.01em;
+.masthead { text-align: center; padding: 30px 0 22px; }
+.lockup {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 13px;
   color: var(--ink);
-  font-weight: 700;
 }
-.wordmark span {
+.lockup-mark { height: 46px; width: auto; }
+.lockup-suffix {
+  font-family: var(--serif);
+  font-size: 48px;
+  line-height: 0.9;
   font-weight: 400;
   font-style: italic;
+  letter-spacing: -0.01em;
   color: var(--navy);
-  margin-left: 2px;
 }
 .tagline {
   margin: 14px 0 0;
@@ -105,7 +108,7 @@ main { flex: 1 0 auto; }
 
 /* -------------------------------------------------------------------- nav */
 
-.nav { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+.nav { border-top: 1px solid var(--navy); border-bottom: 1px solid var(--line); }
 .nav .wrap {
   display: flex; flex-wrap: wrap; justify-content: center;
   gap: 0 34px;
@@ -121,7 +124,7 @@ main { flex: 1 0 auto; }
   margin-bottom: -1px;
 }
 .nav a:hover { color: var(--ink); }
-.nav a.on { color: var(--ink); border-bottom-color: var(--ink); }
+.nav a.on { color: var(--ink); border-bottom-color: var(--gold); }
 
 /* ------------------------------------------------------------------ type */
 
@@ -229,6 +232,15 @@ h1, h2, h3, h4 {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   font-weight: 700;
+}
+.section-head h2::after {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  margin-left: 12px;
+  vertical-align: 4px;
+  background: var(--gold);
 }
 .section-head p {
   margin: 0;
@@ -354,7 +366,7 @@ h1, h2, h3, h4 {
 .art-body blockquote {
   margin: 1.8em 0;
   padding-left: 22px;
-  border-left: 2px solid var(--ink);
+  border-left: 2px solid var(--navy);
 }
 .art-body blockquote p {
   font-size: 21px;
@@ -376,8 +388,8 @@ h1, h2, h3, h4 {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink);
-  border-top: 1.5px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
+  border-top: 1.5px solid var(--navy);
+  border-bottom: 1px solid var(--navy);
   padding: 9px 12px 9px 0;
   font-weight: 700;
 }
@@ -411,7 +423,7 @@ h1, h2, h3, h4 {
 .sources {
   margin-top: 44px;
   padding-top: 20px;
-  border-top: 1.5px solid var(--ink);
+  border-top: 1.5px solid var(--navy);
 }
 .sources h2, .related h2 {
   font-family: var(--sans);
@@ -501,7 +513,7 @@ h1, h2, h3, h4 {
 /* ---------------------------------------------------------------- footer */
 
 .site-footer {
-  border-top: 1.5px solid var(--ink);
+  border-top: 1.5px solid var(--navy);
   margin-top: auto;
   padding-top: 36px;
   padding: 36px 0 40px;
@@ -514,13 +526,21 @@ h1, h2, h3, h4 {
   border-bottom: 1px solid var(--line-soft);
 }
 .foot-mark {
-  font-family: var(--serif);
-  font-size: 21px;
-  color: var(--ink);
-  margin: 0 0 10px;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  text-decoration: none;
+  margin: 0 0 12px;
 }
-.foot-mark span { font-style: italic; font-weight: 400; color: var(--navy); }
+.foot-mark img { height: 24px; width: auto; }
+.foot-mark span {
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 0.9;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--navy);
+}
 .foot-note { font-size: 12.5px; line-height: 1.6; color: var(--mute); max-width: 30em; margin: 0; }
 .foot-head {
   margin: 0 0 12px;
@@ -561,8 +581,10 @@ h1, h2, h3, h4 {
   .wrap { padding: 0 20px; }
   .topbar .wrap { flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px 20px; }
   .toplinks a { margin: 0 14px 0 0; }
-  .masthead { padding: 26px 0 18px; }
-  .wordmark { font-size: 33px; }
+  .masthead { padding: 24px 0 18px; }
+  .lockup { gap: 9px; }
+  .lockup-mark { height: 33px; }
+  .lockup-suffix { font-size: 31px; }
   .tagline { font-size: 8.5px; letter-spacing: 0.2em; }
   .nav .wrap { justify-content: flex-start; gap: 0 22px; overflow-x: auto; flex-wrap: nowrap; }
   .nav a { white-space: nowrap; font-size: 10px; }
