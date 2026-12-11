@@ -572,3 +572,42 @@ h1, h2, h3, h4 {
   .row h2 { font-size: 23px; }
   .foot-grid { grid-template-columns: 1fr; gap: 26px; }
 }
+
+/* -------------------------------------------------- front-page figures */
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+  margin-top: 40px;
+  padding-top: 16px;
+}
+.figure { padding-right: 22px; border-left: 1px solid var(--line-soft); padding-left: 22px; }
+.figure:first-child { border-left: 0; padding-left: 0; }
+.fig-num {
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 1.05;
+  color: var(--ink);
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+.fig-label {
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+  margin: 0;
+}
+.fig-source {
+  margin: 14px 0 0;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+@media (max-width: 700px) {
+  .figures { grid-template-columns: minmax(0, 1fr); }
+  .figure { border-left: 0; padding: 0 0 14px; }
+  .figure:not(:first-child) { border-top: 1px solid var(--line-soft); padding-top: 14px; }
+}

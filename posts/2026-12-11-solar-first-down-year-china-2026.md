@@ -6,6 +6,10 @@ date: 2026-12-11
 dek: Installations are forecast to fall to about 612 GW in 2026 — the first contraction in more than twenty years. The forecasters agree on the direction and disagree sharply on the depth, and that gap matters more to suppliers than to developers.
 author: ENERiD Editorial Desk
 featured: true
+figures:
+  - "664 GW | New solar capacity installed worldwide in 2025, a record year"
+  - "612 GW | Forecast for 2026, the first annual decline in more than twenty years"
+  - "864 GW | Annual additions expected by 2030 in the medium scenario"
 sources:
   - "SolarPower Europe, Global Market Outlook for Solar Power 2026–2030, press release, 22 June 2026 | https://www.solarpowereurope.org/press-releases/new-report-global-solar-market-hits-new-record-of-664-gw-installation-in-2025-as-global-solar-fleet-passes-3-tw"
   - "TaiyangNews, Solar PV Demand To Reach 732 GW DC, Storage 1,500 GWh By 2035 (InfoLink Consulting; BloombergNEF and SolarPower Europe comparisons), 3 December 2026 | https://taiyangnews.info/markets/solar-pv-demand-732-gw-dc-storage-1500-gwh-2035"

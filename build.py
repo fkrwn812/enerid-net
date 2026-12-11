@@ -188,6 +188,7 @@ def load_posts():
             "author": meta.get("author", "ENERiD Editorial Desk"),
             "featured": str(meta.get("featured", "")).lower() == "true",
             "sources": meta.get("sources", []),
+            "figures": meta.get("figures", []),
             "body": markdown(body),
             "words": len(body.split()),
         }
@@ -329,6 +330,18 @@ def build_index(posts):
         '<span class="latest-head">%s</span></a></li>'
         % (p["slug"], p["category_name"], p["title"]) for p in rest)
 
+    figs = ""
+    if lead["figures"]:
+        cells = []
+        for f in lead["figures"]:
+            parts = [x.strip() for x in f.split("|")]
+            cells.append('<div class="figure"><p class="fig-num">%s</p>'
+                         '<p class="fig-label">%s</p></div>'
+                         % (inline(parts[0]), inline(parts[1]) if len(parts) > 1 else ""))
+        figs = ('<div class="figures">%s</div>'
+                '<p class="fig-source">Source: SolarPower Europe, '
+                'Global Market Outlook 2026&ndash;2030</p>' % "".join(cells))
+
     lead_html = """
 <main id="content">
 <section class="lead">
@@ -339,6 +352,7 @@ def build_index(posts):
       <p class="lead-dek">%(dek)s</p>
       <p class="meta">%(author)s<span class="sep">|</span>%(date)s</p>
       <p class="lead-link"><a href="posts/%(slug)s.html">Read the full story</a></p>
+      %(figures)s
     </article>
     <aside class="lead-side">
       <p class="side-head">Latest</p>
@@ -355,6 +369,7 @@ def build_index(posts):
         "slug": lead["slug"], "title": lead["title"], "dek": lead["dek"],
         "author": lead["author"], "date": short_date(lead["date"]),
         "latest": latest or "<li>More stories will appear here.</li>",
+        "figures": figs,
     }
 
     # section blocks
