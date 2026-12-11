@@ -671,7 +671,7 @@ def main():
     }
     for slug, (kicker, title, desc, inner) in pages.items():
         with open(os.path.join(ROOT, slug + ".html"), "w", encoding="utf-8") as f:
-            f.write(build_simple(kicker, title, desc, markdown(inner)))
+            f.write(build_simple(kicker, title, desc, inner))
 
     with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
         f.write(NOT_FOUND)
