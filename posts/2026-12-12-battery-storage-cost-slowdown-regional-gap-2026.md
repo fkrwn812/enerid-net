@@ -6,6 +6,7 @@ date: 2026-12-12
 dek: Global turnkey energy storage prices fell 9 per cent in 2026 to $109/kWh, a sharp slowdown from 31 per cent a year earlier. Rising battery rack costs and localisation rules have opened a threefold price gap between China and the United States.
 author: ENERiD Editorial Desk
 featured: true
+image: assets/images/2026-12-12-bess-cost.jpg
 figures:
   - "$109/kWh | Global average turnkey storage system price in 2026, down 9 per cent year on year"
   - "+23% | Rise in stationary storage battery rack prices to $89/kWh in 2026"

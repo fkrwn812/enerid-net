@@ -197,6 +197,8 @@ def load_posts():
             "dek": meta.get("dek", ""),
             "author": meta.get("author", "ENERiD Editorial Desk"),
             "featured": str(meta.get("featured", "")).lower() == "true",
+            "image": meta.get("image", ""),
+            "image_caption": meta.get("image_caption", ""),
             "sources": meta.get("sources", []),
             "figures": meta.get("figures", []),
             "body": markdown(body),
@@ -361,6 +363,9 @@ def build_index(posts):
                 '<p class="fig-source">Source: SolarPower Europe, '
                 'Global Market Outlook 2026&ndash;2030</p>' % "".join(cells))
 
+    lead_img = ('<figure class="lead-hero"><img src="%s" alt="%s" loading="eager"></figure>'
+                % (html.escape(lead["image"]), html.escape(lead["title"]))) if lead["image"] else ""
+
     lead_html = """
 <main id="content">
 <section class="lead">
@@ -370,6 +375,7 @@ def build_index(posts):
       <h1 class="lead-head"><a href="posts/%(slug)s.html">%(title)s</a></h1>
       <p class="lead-dek">%(dek)s</p>
       <p class="meta">%(author)s<span class="sep">|</span>%(date)s</p>
+      %(lead_img)s
       <p class="lead-link"><a href="posts/%(slug)s.html">Read the full story</a></p>
       %(figures)s
     </article>
@@ -387,6 +393,7 @@ def build_index(posts):
         "cat": lead["category"], "catname": lead["category_name"],
         "slug": lead["slug"], "title": lead["title"], "dek": lead["dek"],
         "author": lead["author"], "date": short_date(lead["date"]),
+        "lead_img": lead_img,
         "latest": latest or "<li>More stories will appear here.</li>",
         "figures": figs,
     }
@@ -450,6 +457,12 @@ def build_article(post, posts):
     rel = "".join('<li><a href="%s.html">%s</a><span>%s</span></li>'
                   % (p["slug"], p["title"], p["category_name"]) for p in related)
 
+    art_img = ""
+    if post["image"]:
+        cap = '<figcaption>%s</figcaption>' % inline(post["image_caption"]) if post["image_caption"] else ""
+        art_img = '<figure class="art-hero"><img src="../%s" alt="%s">%s</figure>' % (
+            html.escape(post["image"]), html.escape(post["title"]), cap)
+
     body = """
 <main id="content" class="article-page">
 <article class="wrap narrow">
@@ -459,6 +472,7 @@ def build_article(post, posts):
     <p class="art-dek">%(dek)s</p>
     <p class="byline">By %(author)s<span class="sep">|</span>%(date)s<span class="sep">|</span>%(reading)d min read</p>
   </header>
+  %(art_img)s
   <div class="art-body">
 %(body)s
   </div>
@@ -470,6 +484,7 @@ def build_article(post, posts):
         "cat": post["category"], "catname": post["category_name"],
         "title": post["title"], "dek": post["dek"], "author": post["author"],
         "date": short_date(post["date"]), "reading": post["reading"],
+        "art_img": art_img,
         "body": post["body"], "sources": sources, "related": rel,
     }
 

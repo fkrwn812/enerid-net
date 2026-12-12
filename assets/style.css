@@ -340,7 +340,20 @@ h1, h2, h3, h4 {
 /* ---------------------------------------------------------------- article */
 
 .article-page { padding: 44px 0 20px; }
-.art-head { border-bottom: 1px solid var(--line); padding-bottom: 26px; margin-bottom: 34px; }
+.art-head { border-bottom: 1px solid var(--line); padding-bottom: 26px; margin-bottom: 28px; }
+.lead-hero, .art-hero { margin: 18px 0 22px; }
+.lead-hero img, .art-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-soft);
+}
+.art-hero figcaption {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--mute);
+  line-height: 1.4;
+}
 .art-head h1 {
   margin: 0 0 16px;
   font-size: 41px;
