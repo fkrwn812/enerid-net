@@ -5,7 +5,7 @@ category: policy
 date: 2026-12-11
 dek: Installations are forecast to fall to about 612 GW in 2026 — the first contraction in more than twenty years. The forecasters agree on the direction and disagree sharply on the depth, and that gap matters more to suppliers than to developers.
 author: ENERiD Editorial Desk
-featured: true
+featured: false
 figures:
   - "664 GW | New solar capacity installed worldwide in 2025, a record year"
   - "612 GW | Forecast for 2026, the first annual decline in more than twenty years"

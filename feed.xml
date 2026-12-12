@@ -7,12 +7,12 @@
   <language>en</language>
   <atom:link href="https://enerid.net/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
-    <title>Solar&#x27;s First Down Year in Two Decades Is a China Story</title>
-    <link>https://enerid.net/posts/solar-first-down-year-china-2026.html</link>
-    <guid>https://enerid.net/posts/solar-first-down-year-china-2026.html</guid>
-    <pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
-    <category>Policy &amp; Grid</category>
-    <description>Installations are forecast to fall to about 612 GW in 2026 — the first contraction in more than twenty years. The forecasters agree on the direction and disagree sharply on the depth, and that gap matters more to suppliers than to developers.</description>
+    <title>Battery Storage Costs Are Still Falling, Just Not Where You Build</title>
+    <link>https://enerid.net/posts/battery-storage-cost-slowdown-regional-gap-2026.html</link>
+    <guid>https://enerid.net/posts/battery-storage-cost-slowdown-regional-gap-2026.html</guid>
+    <pubDate>Sat, 12 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Solar &amp; Tech</category>
+    <description>Global turnkey energy storage prices fell 9 per cent in 2026 to $109/kWh, a sharp slowdown from 31 per cent a year earlier. Rising battery rack costs and localisation rules have opened a threefold price gap between China and the United States.</description>
   </item>
   <item>
     <title>Data Centres Are Rewriting the Clean-Power Contract</title>
@@ -37,6 +37,14 @@
     <pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
     <category>Solar &amp; Tech</category>
     <description>Since 4 December, modules entering the United States have carried a 15 per cent duty and a $0.38-per-watt minimum import price. The floor, rather than the tariff, is what changes the market.</description>
+  </item>
+  <item>
+    <title>Solar&#x27;s First Down Year in Two Decades Is a China Story</title>
+    <link>https://enerid.net/posts/solar-first-down-year-china-2026.html</link>
+    <guid>https://enerid.net/posts/solar-first-down-year-china-2026.html</guid>
+    <pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Policy &amp; Grid</category>
+    <description>Installations are forecast to fall to about 612 GW in 2026 — the first contraction in more than twenty years. The forecasters agree on the direction and disagree sharply on the depth, and that gap matters more to suppliers than to developers.</description>
   </item>
 </channel>
 </rss>
