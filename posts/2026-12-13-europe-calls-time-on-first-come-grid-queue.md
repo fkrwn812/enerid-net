@@ -5,7 +5,7 @@ category: policy
 date: 2026-12-13
 dek: EU energy ministers have backed replacing first-come, first-served grid access with a first-ready rule, days after Britain's system operator connected its first projects under a cleared 130GW pipeline.
 author: ENERiD Editorial Desk
-featured: true
+featured: false
 image: assets/images/2026-12-13-grid-queue-reform.jpg
 image_caption: High-voltage transmission lines and utility-scale solar arrays. Europe is shifting connection queues from application date to project readiness.
 figures:
