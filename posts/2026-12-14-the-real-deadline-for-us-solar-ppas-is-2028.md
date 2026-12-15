@@ -5,7 +5,7 @@ category: ppa
 date: 2026-12-14
 dek: A new LevelTen Energy survey shows US solar PPA prices jump 32% without federal tax credits, and developers say contracts must be signed by the end of 2028 to meet the 2030 placed-in-service cliff.
 author: ENERiD Editorial Desk
-featured: true
+featured: false
 image: assets/images/2026-12-14-us-ppa-cliff.jpg
 image_caption: Utility-scale solar and wind capacity under US federal tax-credit deadlines. Contracting timelines sit two years ahead of the 2030 statutory cut-off.
 figures:
