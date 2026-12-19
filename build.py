@@ -4,7 +4,7 @@ ENERiD Insights — static site builder.
 
 Reads Markdown files from posts/ and writes the whole site:
     index.html, category/*.html, posts/*.html, about.html, contact.html,
-    privacy-policy.html, 404.html, sitemap.xml, feed.xml, robots.txt
+    privacy-policy.html, terms.html, 404.html, sitemap.xml, feed.xml, robots.txt
 
 Run from this directory:  python3 build.py
 """
@@ -312,6 +312,7 @@ def page(title, description, canonical, body, active, up, og_type="website",
         <a href="%(up)sabout.html">About ENERiD Insights</a>
         <a href="%(up)scontact.html">Contact &amp; enquiries</a>
         <a href="%(up)sprivacy-policy.html">Privacy policy</a>
+        <a href="%(up)sterms.html">Terms of Use</a>
         <a href="%(up)sfeed.xml">RSS feed</a>
       </div>
       <div class="foot-col">
@@ -432,7 +433,46 @@ def build_index(posts):
     desc = ("ENERiD Insights — independent reporting on global solar, clean energy "
             "markets, grid policy and corporate procurement.")
     return page("ENERiD Insights — Global Solar, Clean Energy & Policy Intelligence",
-                desc, SITE_URL + "/", body, "home", "")
+                desc, SITE_URL + "/", body, "home", "", extra_head=site_jsonld(desc))
+
+
+def site_jsonld(desc):
+    """Organization + WebSite structured data for the front page."""
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": SITE_URL + "/#organization",
+                "name": "ENERiD Insights",
+                "legalName": "ENERiD Co., Ltd.",
+                "url": SITE_URL + "/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": SITE_URL + "/assets/apple-touch-icon.png",
+                    "width": 180,
+                    "height": 180,
+                },
+                "email": "fkrwn812@gmail.com",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressCountry": "KR",
+                },
+                "sameAs": ["https://www.enerid.kr"],
+            },
+            {
+                "@type": "WebSite",
+                "@id": SITE_URL + "/#website",
+                "url": SITE_URL + "/",
+                "name": "ENERiD Insights",
+                "description": desc,
+                "inLanguage": "en",
+                "publisher": {"@id": SITE_URL + "/#organization"},
+            },
+        ],
+    }
+    return ('<script type="application/ld+json">%s</script>'
+            % json.dumps(ld, ensure_ascii=False))
 
 
 def build_article(post, posts):
@@ -546,7 +586,7 @@ def build_simple(slug_title, title, description, inner):
 
 def build_sitemap(posts):
     urls = [SITE_URL + "/", SITE_URL + "/about.html", SITE_URL + "/contact.html",
-            SITE_URL + "/privacy-policy.html"]
+            SITE_URL + "/privacy-policy.html", SITE_URL + "/terms.html"]
     urls += ["%s/category/%s.html" % (SITE_URL, s) for s, _, _ in CATEGORIES]
     urls += ["%s/posts/%s.html" % (SITE_URL, p["slug"]) for p in posts]
     items = "".join("  <url><loc>%s</loc></url>\n" % u for u in urls)
@@ -666,6 +706,36 @@ PRIVACY = """
 <p class="small">Effective date: 11 December 2026. Controller: ENERiD Co., Ltd., Republic of Korea.</p>
 """
 
+TERMS = """
+<p class="standfirst">These terms set out the conditions on which ENERiD Insights publishes its journalism and readers may use enerid.net. The site is published by ENERiD Co., Ltd. By browsing the site you accept these terms; if you do not agree with them, please do not use the site.</p>
+
+<h2>1. Who we are</h2>
+<p>enerid.net is the website of ENERiD Insights, the editorial publication of ENERiD Co., Ltd., a solar and clean-energy company based in the Republic of Korea. In these terms, &ldquo;we&rdquo;, &ldquo;us&rdquo; and &ldquo;our&rdquo; mean ENERiD Co., Ltd. You can reach the editorial desk at <a href="mailto:fkrwn812@gmail.com">fkrwn812@gmail.com</a>.</p>
+
+<h2>2. What the site is &mdash; and is not</h2>
+<p>ENERiD Insights is an information publication. Its articles report and comment on solar, clean-energy markets, grid policy and corporate procurement for a professional readership. Nothing on this site is investment, legal, tax or engineering advice, and no article is a recommendation to buy, sell or develop any particular project or asset. Decisions you take in reliance on what you read here are your own responsibility; for advice on a specific project, consult a qualified adviser.</p>
+
+<h2>3. Copyright and permitted use</h2>
+<p>All articles, data compilations, graphics, layout and other content on enerid.net are the property of ENERiD Co., Ltd. or its licensors unless otherwise stated, and are protected by copyright. You may read, print and share links to our articles for personal and internal business use. You may not republish, reproduce, redistribute, scrape or create derivative works from our content without our prior written permission, except for short quotations with clear attribution and a link to the original article. Requests for reprint or syndication rights can be sent to <a href="mailto:fkrwn812@gmail.com">fkrwn812@gmail.com</a>.</p>
+
+<h2>4. Attribution and third-party material</h2>
+<p>Where an article draws on third-party data, reports or statements, the source is credited in the article or in its source list. Those materials remain the property of their respective owners, and a reference on this site does not imply that they endorse ENERiD Insights.</p>
+
+<h2>5. Accuracy and no warranty</h2>
+<p>We work to report accurately and to correct errors openly, but the site is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;. Markets, policies and regulations change quickly, and figures, dates and rules reported here may become out of date or be revised by the authority concerned. To the extent permitted by law, we give no warranty that the site will be uninterrupted or error-free, or that its content is complete or current, and we are not liable for any loss arising from reliance on it.</p>
+
+<h2>6. External links</h2>
+<p>Our articles link to third-party sources and websites for verification and further reading. We do not control those sites and are not responsible for their content, availability or privacy practices, and a link is not an endorsement. Your use of a linked site is governed by that site&rsquo;s own terms and privacy policy.</p>
+
+<h2>7. Changes to these terms</h2>
+<p>We may update, suspend or change parts of the site at any time, and we may amend these terms as the publication develops. When we do, the revised version will be published on this page with a new effective date. Continuing to use the site after a change means you accept the revised terms.</p>
+
+<h2>8. Contact and governing law</h2>
+<p>Questions about these terms, corrections or rights requests can be sent to <a href="mailto:fkrwn812@gmail.com">fkrwn812@gmail.com</a>. These terms are governed by the laws of the Republic of Korea, and the courts of the Republic of Korea have jurisdiction over any dispute arising from use of the site.</p>
+
+<p class="small">Effective date: December 20, 2026. Publisher: ENERiD Co., Ltd., Republic of Korea.</p>
+"""
+
 NOT_FOUND = """
 <p class="standfirst">The page you asked for is not here. It may have moved, or the address may be mistyped.</p>
 <p><a class="btn-line" href="/index.html">Return to the front page</a></p>
@@ -708,6 +778,9 @@ def main():
         "privacy-policy": ("Privacy", "Privacy policy",
                            "How enerid.net handles information, cookies and advertising.",
                            PRIVACY),
+        "terms": ("Terms", "Terms of Use",
+                  "The terms on which ENERiD Insights publishes enerid.net: use of content, copyright, disclaimer and contact.",
+                  TERMS),
     }
     for slug, (kicker, title, desc, inner) in pages.items():
         with open(os.path.join(ROOT, slug + ".html"), "w", encoding="utf-8") as f:
