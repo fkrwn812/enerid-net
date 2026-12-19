@@ -5,7 +5,7 @@ category: ppa
 date: 2026-12-18
 dek: Standalone European solar PPA prices have stopped falling as developers hit financing floors, pushing corporate buyers toward solar-plus-storage hybrids and three-to-five-year operational contracts.
 author: ENERiD Editorial Desk
-featured: true
+featured: false
 image: assets/images/2026-12-18-europe-hybrid-ppa-shorter-tenors.jpg
 image_caption: European clean-power developers are pairing utility-scale solar with battery storage to protect contract values against midday negative prices.
 figures:
