@@ -4,7 +4,8 @@ ENERiD Insights — static site builder.
 
 Reads Markdown files from posts/ and writes the whole site:
     index.html, category/*.html, posts/*.html, about.html, contact.html,
-    privacy-policy.html, terms.html, 404.html, sitemap.xml, feed.xml, robots.txt
+    privacy-policy.html, terms.html, book.html, 404.html, sitemap.xml,
+    feed.xml, robots.txt
 
 Run from this directory:  python3 build.py
 """
@@ -35,6 +36,17 @@ CATEGORIES = [
 ]
 CAT_MAP = {slug: name for slug, name, _ in CATEGORIES}
 CAT_DESC = {slug: desc for slug, _, desc in CATEGORIES}
+
+# Solar After the Boom — Kindle eBook (live on Amazon since 20 December 2026)
+BOOK_TITLE = "Solar After the Boom"
+BOOK_SUBTITLE = ("What 2027 Means for Solar Prices, Policy, Batteries and Power Contracts "
+                 "&mdash; A Global Market Brief for Developers, Owners and Investors")
+BOOK_SUBTITLE_PLAIN = ("What 2027 Means for Solar Prices, Policy, Batteries and Power Contracts")
+BOOK_AUTHOR = "ENERiD Insights"
+BOOK_ASIN = "B0HX1MCNFP"
+BOOK_AMAZON_URL = "https://www.amazon.com/dp/B0HX1MCNFP"
+BOOK_PRICE = "$6.99"
+BOOK_COVER = "assets/images/solar-after-the-boom-cover.jpg"
 
 
 def _asset_version(name):
@@ -231,6 +243,8 @@ def nav(active, up):
     for slug, name, _ in CATEGORIES:
         cls = ' class="on"' if active == slug else ""
         items.append('<a href="%scategory/%s.html"%s>%s</a>' % (up, slug, cls, name))
+    items.append('<a href="%sbook.html"%s>Book</a>' %
+                 (up, ' class="on"' if active == "book" else ""))
     return "\n".join(items)
 
 
@@ -310,6 +324,7 @@ def page(title, description, canonical, body, active, up, og_type="website",
       <div class="foot-col">
         <p class="foot-head">The Publication</p>
         <a href="%(up)sabout.html">About ENERiD Insights</a>
+        <a href="%(up)sbook.html">Solar After the Boom &mdash; book</a>
         <a href="%(up)scontact.html">Contact &amp; enquiries</a>
         <a href="%(up)sprivacy-policy.html">Privacy policy</a>
         <a href="%(up)sterms.html">Terms of Use</a>
@@ -429,11 +444,37 @@ def build_index(posts):
 </section>
 """
 
-    body = lead_html + "".join(blocks) + mission + "</main>"
+    body = lead_html + book_banner() + "".join(blocks) + mission + "</main>"
     desc = ("ENERiD Insights — independent reporting on global solar, clean energy "
             "markets, grid policy and corporate procurement.")
     return page("ENERiD Insights — Global Solar, Clean Energy & Policy Intelligence",
                 desc, SITE_URL + "/", body, "home", "", extra_head=site_jsonld(desc))
+
+
+def book_banner():
+    """Horizontal feature banner for the Kindle book, shown on the front page."""
+    return """
+<section class="book-banner" aria-label="Book from ENERiD Insights">
+  <div class="wrap">
+    <a class="book-banner-cover" href="book.html" aria-label="%(title)s — about the book">
+      <img src="%(cover)s" alt="Cover of %(title)s by %(author)s" width="1000" height="1600" loading="lazy">
+    </a>
+    <div class="book-banner-body">
+      <p class="book-banner-kicker">New book &nbsp;&middot;&nbsp; ENERiD Insights</p>
+      <h2 class="book-banner-title"><a href="book.html">%(title)s</a></h2>
+      <p class="book-banner-dek">%(subtitle)s</p>
+      <p class="book-banner-price">%(price)s <span class="sep">&middot;</span> Kindle Edition</p>
+    </div>
+    <div class="book-banner-cta">
+      <a class="book-btn" href="%(amazon)s" target="_blank" rel="noopener">Read on Kindle <span aria-hidden="true">&rarr;</span></a>
+      <a class="book-banner-link" href="book.html">About the brief</a>
+    </div>
+  </div>
+</section>
+""" % {
+        "title": BOOK_TITLE, "author": BOOK_AUTHOR, "cover": BOOK_COVER,
+        "subtitle": BOOK_SUBTITLE, "price": BOOK_PRICE, "amazon": BOOK_AMAZON_URL,
+    }
 
 
 def site_jsonld(desc):
@@ -518,6 +559,7 @@ def build_article(post, posts):
   </div>
   %(sources)s
   <section class="related"><h2>More from ENERiD Insights</h2><ul>%(related)s</ul></section>
+  <aside class="book-callout"><p><span class="book-callout-label">New book</span><a href="../book.html">%(booktitle)s &mdash; %(booksub)s</a><a class="book-callout-buy" href="%(amazon)s" target="_blank" rel="noopener">Read on Kindle &rarr;</a></p></aside>
 </article>
 </main>
 """ % {
@@ -526,6 +568,8 @@ def build_article(post, posts):
         "date": short_date(post["date"]), "reading": post["reading"],
         "art_img": art_img,
         "body": post["body"], "sources": sources, "related": rel,
+        "booktitle": BOOK_TITLE, "booksub": BOOK_SUBTITLE_PLAIN,
+        "amazon": BOOK_AMAZON_URL,
     }
 
     ld = {
@@ -586,7 +630,8 @@ def build_simple(slug_title, title, description, inner):
 
 def build_sitemap(posts):
     urls = [SITE_URL + "/", SITE_URL + "/about.html", SITE_URL + "/contact.html",
-            SITE_URL + "/privacy-policy.html", SITE_URL + "/terms.html"]
+            SITE_URL + "/book.html", SITE_URL + "/privacy-policy.html",
+            SITE_URL + "/terms.html"]
     urls += ["%s/category/%s.html" % (SITE_URL, s) for s, _, _ in CATEGORIES]
     urls += ["%s/posts/%s.html" % (SITE_URL, p["slug"]) for p in posts]
     items = "".join("  <url><loc>%s</loc></url>\n" % u for u in urls)
@@ -736,6 +781,132 @@ TERMS = """
 <p class="small">Effective date: December 20, 2026. Publisher: ENERiD Co., Ltd., Republic of Korea.</p>
 """
 
+BOOK_THEMES = [
+    ("Where is solar still growing?",
+     "Europe&rsquo;s plateau, China&rsquo;s down year, and the markets still worth building in."),
+    ("What will it cost to build?",
+     "The $0.38/W floor under US module imports, and battery costs split three ways &mdash; "
+     "$75/kWh in China, $109/kWh on average, roughly triple in the United States."),
+    ("When do you sign?",
+     "Why the real US PPA deadline is 2028, not 2030 &mdash; and why prices jump 32% "
+     "without tax credits."),
+    ("Who gets connected?",
+     "Europe kills the first-come grid queue, Britain clears a 130 GW pipeline, and "
+     "America&rsquo;s largest grid operator rewrites the rules."),
+]
+
+
+def build_book():
+    themes = "".join(
+        '<li><p class="book-theme-num">%02d</p><h3>%s</h3><p>%s</p></li>'
+        % (i + 1, q, a) for i, (q, a) in enumerate(BOOK_THEMES))
+
+    body = """
+<main id="content" class="book-page">
+<section class="book-hero">
+  <div class="wrap book-hero-grid">
+    <figure class="book-cover">
+      <img src="%(cover)s" alt="Cover of %(title)s by %(author)s" width="1000" height="1600">
+    </figure>
+    <div class="book-hero-body">
+      <p class="kicker">Book &nbsp;&middot;&nbsp; ENERiD Insights</p>
+      <h1 class="book-title">%(title)s</h1>
+      <p class="book-sub">%(subtitle)s</p>
+      <p class="book-author">By %(author)s</p>
+      <p class="book-standfirst">Solar&rsquo;s boom is over. What comes next is where the money is made &mdash; or lost.</p>
+      <div class="book-buy">
+        <p class="book-price"><strong>%(price)s</strong> USD<span class="sep">&middot;</span>Kindle Edition</p>
+        <a class="book-btn" href="%(amazon)s" target="_blank" rel="noopener">Read on Kindle <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <dl class="book-facts">
+        <div><dt>Format</dt><dd>Kindle eBook</dd></div>
+        <div><dt>Price</dt><dd>%(price)s USD</dd></div>
+        <div><dt>Published</dt><dd>20 December 2026</dd></div>
+        <div><dt>ASIN</dt><dd>%(asin)s</dd></div>
+      </dl>
+      <p class="book-buy-note">Sold through Amazon Kindle. The Kindle Store opens in a new tab.</p>
+    </div>
+  </div>
+</section>
+
+<section class="book-section">
+  <div class="wrap book-body">
+    <p class="kicker">About the brief</p>
+    <h2 class="book-h2">Eleven data-led analyses, organised around the decisions that set your returns</h2>
+    <div class="book-prose">
+      <p>For twenty years, solar was a simple story: more gigawatts, every year. At the end of 2026, that story broke. Europe flatlined at 69.2 GW and turned down. Global installations fell for the first time in two decades. Batteries overtook onshore wind. And the biggest new buyer of clean power &mdash; the data centre &mdash; never switches off.</p>
+      <p><em>%(title)s</em> is the brief you read before you price a project, sign a PPA, or commit capital in 2027. Eleven data-led analyses from %(author)s, organised around the decisions that will decide your returns:</p>
+    </div>
+    <ol class="book-themes-grid">%(themes)s</ol>
+  </div>
+</section>
+
+<section class="book-section">
+  <div class="wrap book-body book-two-col">
+    <div>
+      <p class="kicker">Sourcing</p>
+      <h2>Every number is cited</h2>
+      <p>Every number comes from primary sources &mdash; SolarPower Europe, BloombergNEF, LevelTen Energy, grid operators and regulators &mdash; cited in every chapter, with disagreements between forecasters flagged, not hidden.</p>
+    </div>
+    <div>
+      <p class="kicker">Readership</p>
+      <h2>Read it in an evening. Use it all year.</h2>
+      <p>Written for solar developers, asset owners, corporate energy buyers and investors who have to make the numbers work in 2027.</p>
+    </div>
+  </div>
+</section>
+
+<section class="book-final">
+  <div class="wrap">
+    <div>
+      <p class="book-final-kicker">%(title)s &nbsp;&middot;&nbsp; %(author)s</p>
+      <p class="book-final-line">%(shortsub)s</p>
+    </div>
+    <div class="book-final-cta">
+      <p class="book-final-price">%(price)s <span class="sep">&middot;</span> Kindle Edition</p>
+      <a class="book-btn" href="%(amazon)s" target="_blank" rel="noopener">Read on Kindle <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+</main>
+""" % {
+        "title": BOOK_TITLE, "author": BOOK_AUTHOR, "cover": BOOK_COVER,
+        "subtitle": BOOK_SUBTITLE, "shortsub": BOOK_SUBTITLE_PLAIN,
+        "price": BOOK_PRICE, "asin": BOOK_ASIN, "amazon": BOOK_AMAZON_URL,
+        "themes": themes,
+    }
+
+    desc = ("Solar After the Boom — a 2027 global market brief on solar prices, "
+            "policy, batteries and power contracts, by ENERiD Insights. "
+            "Kindle Edition, $6.99.")
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "Book",
+        "name": BOOK_TITLE,
+        "description": desc,
+        "author": {"@type": "Organization", "name": BOOK_AUTHOR},
+        "publisher": {"@type": "Organization", "name": "ENERiD Co., Ltd."},
+        "datePublished": "2026-12-20",
+        "inLanguage": "en",
+        "bookFormat": "https://schema.org/EBook",
+        "image": "%s/%s" % (SITE_URL, BOOK_COVER),
+        "url": "%s/book.html" % SITE_URL,
+        "identifier": {"@type": "PropertyValue", "propertyID": "ASIN", "value": BOOK_ASIN},
+        "offers": {
+            "@type": "Offer",
+            "price": "6.99",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": BOOK_AMAZON_URL,
+        },
+    }
+    extra = ('<meta property="og:image" content="%s/%s">\n'
+             '<script type="application/ld+json">%s</script>'
+             % (SITE_URL, BOOK_COVER, json.dumps(ld, ensure_ascii=False)))
+    return page("%s — ENERiD Insights" % BOOK_TITLE, desc,
+                SITE_URL + "/book.html", body, "book", "", "product", extra)
+
+
 NOT_FOUND = """
 <p class="standfirst">The page you asked for is not here. It may have moved, or the address may be mistyped.</p>
 <p><a class="btn-line" href="/index.html">Return to the front page</a></p>
@@ -785,6 +956,9 @@ def main():
     for slug, (kicker, title, desc, inner) in pages.items():
         with open(os.path.join(ROOT, slug + ".html"), "w", encoding="utf-8") as f:
             f.write(build_simple(kicker, title, desc, inner))
+
+    with open(os.path.join(ROOT, "book.html"), "w", encoding="utf-8") as f:
+        f.write(build_book())
 
     with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
         f.write(build_404())
