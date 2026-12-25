@@ -78,4 +78,4 @@ The third is capacity. A five-day answer is not a connection offer. With provinc
 
 ---
 
-*Video briefing: watch the latest market shorts on the [ENERiD Insights YouTube channel](https://www.youtube.com/@eneridinsights). Latest short: [Perovskite tandem solar at 27%](https://www.youtube.com/shorts/yhdltVS0RNQ). Related short: [Europe ends first-come grid queues](https://www.youtube.com/shorts/PFzg8_0l304).*
+*Video briefing: watch the latest market shorts on the [ENERiD Insights YouTube channel](https://www.youtube.com/@eneridinsights). Today's short: [China gives its grid five days to answer](https://www.youtube.com/shorts/HBv_p_IJHvg). Related short: [Europe ends first-come grid queues](https://www.youtube.com/shorts/PFzg8_0l304).*
