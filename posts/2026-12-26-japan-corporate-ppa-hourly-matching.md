@@ -81,4 +81,4 @@ A certificate proves a quantity. An hourly contract proves a time. Japan has bou
 
 ---
 
-*Video briefing: watch the latest market shorts on the [ENERiD Insights YouTube channel](https://www.youtube.com/@eneridinsights). Related short: [The GHG Protocol is redrawing which corporate PPAs count](https://www.youtube.com/shorts/p0M0yUAYyGQ).*
+*Video briefing: watch the latest market shorts on the [ENERiD Insights YouTube channel](https://www.youtube.com/@eneridinsights). Today's short: [Japan's corporate PPAs move from the year to the hour](https://www.youtube.com/shorts/hgX02mtfqU0). Related short: [The GHG Protocol is redrawing which corporate PPAs count](https://www.youtube.com/shorts/p0M0yUAYyGQ).*
