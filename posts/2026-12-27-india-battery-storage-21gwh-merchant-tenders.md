@@ -93,4 +93,4 @@ India entered 2026 with 0.8 GWh of batteries and leaves with about 21 GWh and a 
 
 ---
 
-*Video briefing: watch the latest market shorts on the [ENERiD Insights YouTube channel](https://www.youtube.com/@eneridinsights). Related short: [Battery storage overtakes onshore wind in 2027](https://www.youtube.com/shorts/6FWCO5K1Ios).*
+*Video briefing: watch the latest market shorts on the [ENERiD Insights YouTube channel](https://www.youtube.com/@eneridinsights). Today's short: [India's battery storage jumps from 0.8 GWh to 21 GWh](https://www.youtube.com/shorts/qRfoBPVnj5c). Related short: [Battery storage overtakes onshore wind in 2027](https://www.youtube.com/shorts/6FWCO5K1Ios).*
