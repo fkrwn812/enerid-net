@@ -5,7 +5,7 @@ ENERiD Insights — static site builder.
 Reads Markdown files from posts/ and writes the whole site:
     index.html, category/*.html, posts/*.html, about.html, contact.html,
     privacy-policy.html, terms.html, book.html, 404.html, sitemap.xml,
-    feed.xml, robots.txt
+    feed.xml, robots.txt, ads.txt
 
 Run from this directory:  python3 build.py
 """
@@ -22,6 +22,16 @@ POSTS_DIR = os.path.join(ROOT, "posts")
 
 SITE_URL = "https://enerid.net"
 SITE_NAME = "ENERiD Insights"
+
+# Google AdSense (account fkrwn812@gmail.com, publisher pub-7472949243807688)
+ADSENSE_PUB = "pub-7472949243807688"
+ADSENSE_CLIENT = "ca-" + ADSENSE_PUB
+ADSENSE_ADS_TXT = "google.com, %s, DIRECT, f08c47fec0942fa0\n" % ADSENSE_PUB
+ADSENSE_HEAD = (
+    '<meta name="google-adsense-account" content="%s">\n'
+    '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" crossorigin="anonymous"></script>\n'
+    % (ADSENSE_CLIENT, ADSENSE_CLIENT)
+)
 TAGLINE = "Global Solar, Clean Energy &amp; Policy Intelligence"
 
 CATEGORIES = [
@@ -270,7 +280,7 @@ def page(title, description, canonical, body, active, up, og_type="website",
 <link rel="icon" href="%(up)sassets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="%(up)sassets/apple-touch-icon.png">
 <link rel="stylesheet" href="%(up)sassets/style.css?v=%(cssv)s">
-%(extra)s
+%(adsense)s%(extra)s
 </head>
 <body class="%(page_class)s">
 <a class="skip" href="#content">Skip to content</a>
@@ -296,6 +306,7 @@ def page(title, description, canonical, body, active, up, og_type="website",
         "canonical": canonical,
         "og_type": og_type,
         "up": up,
+        "adsense": ADSENSE_HEAD,
         "extra": extra_head,
         "page_class": page_class,
         "cssv": CSS_VERSION,
@@ -974,6 +985,9 @@ def main():
 
     with open(os.path.join(ROOT, "CNAME"), "w", encoding="utf-8") as f:
         f.write("enerid.net\n")
+
+    with open(os.path.join(ROOT, "ads.txt"), "w", encoding="utf-8") as f:
+        f.write(ADSENSE_ADS_TXT)
 
     print("Built %d articles, %d category pages." % (len(posts), len(CATEGORIES)))
 
