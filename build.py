@@ -224,9 +224,7 @@ def load_posts():
             "sources": meta.get("sources", []),
             "figures": meta.get("figures", []),
             "body": markdown(body),
-            "words": len(body.split()),
         }
-        post["reading"] = max(2, round(post["words"] / 200))
         post["category_name"] = CAT_MAP.get(post["category"], "Global Brief")
         posts.append(post)
     posts.sort(key=lambda p: (p["date"], p["featured"]), reverse=True)
@@ -358,9 +356,8 @@ def page(title, description, canonical, body, active, up, og_type="website",
 
 
 def byline(post):
-    return ('<p class="byline">By %s<span class="sep">|</span>%s'
-            '<span class="sep">|</span>%d min read</p>'
-            % (post["author"], short_date(post["date"]), post["reading"]))
+    return ('<p class="byline">By %s<span class="sep">|</span>%s</p>'
+            % (post["author"], short_date(post["date"])))
 
 
 # --------------------------------------------------------------------------
@@ -562,7 +559,7 @@ def build_article(post, posts):
     <p class="kicker"><a href="../category/%(cat)s.html">%(catname)s</a></p>
     <h1>%(title)s</h1>
     <p class="art-dek">%(dek)s</p>
-    <p class="byline">By %(author)s<span class="sep">|</span>%(date)s<span class="sep">|</span>%(reading)d min read</p>
+    <p class="byline">By %(author)s<span class="sep">|</span>%(date)s</p>
   </header>
   %(art_img)s
   <div class="art-body">
@@ -576,7 +573,7 @@ def build_article(post, posts):
 """ % {
         "cat": post["category"], "catname": post["category_name"],
         "title": post["title"], "dek": post["dek"], "author": post["author"],
-        "date": short_date(post["date"]), "reading": post["reading"],
+        "date": short_date(post["date"]),
         "art_img": art_img,
         "body": post["body"], "sources": sources, "related": rel,
         "booktitle": BOOK_TITLE, "booksub": BOOK_SUBTITLE_PLAIN,
