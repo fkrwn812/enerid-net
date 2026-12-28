@@ -97,4 +97,4 @@ The handshake era is over. From 1 January the test for a Chinese solar product i
 
 ---
 
-*Video briefing: watch the latest market shorts on the [ENERiD Insights YouTube channel](https://www.youtube.com/@eneridinsights). Related short: [Back-contact solar eyes 50% market share by 2030](https://www.youtube.com/shorts/wa-RzTuPn0k).*
+*Video briefing: watch the latest market shorts on the [ENERiD Insights YouTube channel](https://www.youtube.com/@eneridinsights). Today's short: [China's new solar module floor: 23.2%](https://www.youtube.com/shorts/K8uEhLAcS40). Related short: [Back-contact solar eyes 50% market share by 2030](https://www.youtube.com/shorts/wa-RzTuPn0k).*
