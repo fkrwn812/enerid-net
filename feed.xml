@@ -7,6 +7,14 @@
   <language>en</language>
   <atom:link href="https://enerid.net/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>China&#x27;s Solar Shakeout Moves From Handshakes to National Standards</title>
+    <link>https://enerid.net/posts/china-solar-shakeout-national-standards-2027.html</link>
+    <guid>https://enerid.net/posts/china-solar-shakeout-national-standards-2027.html</guid>
+    <pubDate>Mon, 28 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Solar &amp; Tech</category>
+    <description>Beijing&#x27;s antitrust regulator stopped an industry plan to idle a third of China&#x27;s polysilicon capacity. A year on, three mandatory standards and a tax on cells are doing the job instead, and they take effect on 1 January.</description>
+  </item>
+  <item>
     <title>India&#x27;s Grid Batteries Went From 0.8 GWh to 21 GWh in a Year</title>
     <link>https://enerid.net/posts/india-battery-storage-21gwh-merchant-tenders.html</link>
     <guid>https://enerid.net/posts/india-battery-storage-21gwh-merchant-tenders.html</guid>
@@ -157,14 +165,6 @@
     <pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
     <category>Solar &amp; Tech</category>
     <description>Since 4 December, modules entering the United States have carried a 15 per cent duty and a $0.38-per-watt minimum import price. The floor, rather than the tariff, is what changes the market.</description>
-  </item>
-  <item>
-    <title>Solar&#x27;s First Down Year in Two Decades Is a China Story</title>
-    <link>https://enerid.net/posts/solar-first-down-year-china-2026.html</link>
-    <guid>https://enerid.net/posts/solar-first-down-year-china-2026.html</guid>
-    <pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
-    <category>Policy &amp; Grid</category>
-    <description>Installations are forecast to fall to about 612 GW in 2026 — the first contraction in more than twenty years. The forecasters agree on the direction and disagree sharply on the depth, and that gap matters more to suppliers than to developers.</description>
   </item>
 </channel>
 </rss>
