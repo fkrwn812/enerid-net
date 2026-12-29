@@ -79,4 +79,4 @@ The 50 MW line settles who pays inside PJM. The statute decides what the rest of
 
 ---
 
-*Video briefing: watch the latest market shorts on the [ENERiD Insights YouTube channel](https://www.youtube.com/@eneridinsights). Related short: [PJM proposes one 12-month queue for data centres and power plants](https://www.youtube.com/shorts/v_RA4ecLIF0).*
+*Video briefing: watch the latest market shorts on the [ENERiD Insights YouTube channel](https://www.youtube.com/@eneridinsights). Today's short: [FERC keeps the 50 MW line around data centres' own power](https://www.youtube.com/shorts/DN72KE0c62k). Related short: [PJM proposes one 12-month queue for data centres and power plants](https://www.youtube.com/shorts/v_RA4ecLIF0).*
