@@ -86,4 +86,4 @@ SBTi's Basis for Conclusions is due in January, its scope 2 decision in the firs
 
 ---
 
-*Video briefing: watch the latest market shorts on the [ENERiD Insights YouTube channel](https://www.youtube.com/@eneridinsights). Related short: [The GHG Protocol is redrawing which corporate PPAs count](https://www.youtube.com/shorts/p0M0yUAYyGQ).*
+*Video briefing: watch the latest market shorts on the [ENERiD Insights YouTube channel](https://www.youtube.com/@eneridinsights). Today's short: [SBTi's 1 February 2027 deadline for corporate PPAs](https://www.youtube.com/shorts/hjrI_QXhAy0). Related short: [The GHG Protocol is redrawing which corporate PPAs count](https://www.youtube.com/shorts/p0M0yUAYyGQ).*
