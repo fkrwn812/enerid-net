@@ -7,6 +7,14 @@
   <language>en</language>
   <atom:link href="https://enerid.net/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>SBTi&#x27;s 1 February 2027 Deadline Rewrites the Corporate PPA Rulebook</title>
+    <link>https://enerid.net/posts/sbti-cnzs-v2-ppa-deadline-deliverability-regions.html</link>
+    <guid>https://enerid.net/posts/sbti-cnzs-v2-ppa-deadline-deliverability-regions.html</guid>
+    <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+    <category>PPA &amp; RE100</category>
+    <description>The Science Based Targets initiative&#x27;s Corporate Net-Zero Standard V2.0 takes effect on 1 February 2027, and its deliverability regions will govern every corporate PPA counted towards a science-based target. Long-term contracts fully executed before that date keep the old geographic flexibility for their full term; the test is the last signature, not the first kilowatt-hour.</description>
+  </item>
+  <item>
     <title>FERC Draws a 50 MW Line Around the Data Centre&#x27;s Own Power Plant</title>
     <link>https://enerid.net/posts/ferc-pjm-50mw-line-data-centre-grid-bill.html</link>
     <guid>https://enerid.net/posts/ferc-pjm-50mw-line-data-centre-grid-bill.html</guid>
@@ -157,14 +165,6 @@
     <pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
     <category>PPA &amp; RE100</category>
     <description>BloombergNEF expects data-centre electricity use to more than double by 2030. The procurement that follows will not look like the corporate PPAs of the past decade.</description>
-  </item>
-  <item>
-    <title>Asia&#x27;s Certificate Markets Are Becoming Contract Markets. Korea Just Set the Date.</title>
-    <link>https://enerid.net/posts/korea-rec-deadline-asia-certificate-markets.html</link>
-    <guid>https://enerid.net/posts/korea-rec-deadline-asia-certificate-markets.html</guid>
-    <pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
-    <category>Global Brief</category>
-    <description>New self-consumption solar in Korea loses access to tradable certificates on 1 January. Owners have until 31 December to file, and the filing rules are stricter than the deadline suggests.</description>
   </item>
 </channel>
 </rss>
