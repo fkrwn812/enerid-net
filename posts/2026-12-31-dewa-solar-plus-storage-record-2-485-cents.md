@@ -89,4 +89,4 @@ The number is best read as the price of a specific product in a specific market:
 
 ---
 
-*Video briefing: watch the latest market shorts on the [ENERiD Insights YouTube channel](https://www.youtube.com/@eneridinsights). Related short: [Battery storage costs slow to a 9% drop in 2026](https://www.youtube.com/shorts/_CboWaCf1Ac).*
+*Video briefing: watch the latest market shorts on the [ENERiD Insights YouTube channel](https://www.youtube.com/@eneridinsights). Today's short: [Dubai's 2.485-cent solar-plus-storage record](https://www.youtube.com/shorts/9gP6TRUp7Ss). Related short: [Battery storage costs slow to a 9% drop in 2026](https://www.youtube.com/shorts/_CboWaCf1Ac).*
