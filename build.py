@@ -383,9 +383,7 @@ def build_index(posts):
             cells.append('<div class="figure"><p class="fig-num">%s</p>'
                          '<p class="fig-label">%s</p></div>'
                          % (inline(parts[0]), inline(parts[1]) if len(parts) > 1 else ""))
-        figs = ('<div class="figures">%s</div>'
-                '<p class="fig-source">Source: SolarPower Europe, '
-                'Global Market Outlook 2026&ndash;2030</p>' % "".join(cells))
+        figs = '<div class="figures">%s</div>' % "".join(cells)
 
     lead_img = ('<figure class="lead-hero"><img src="%s" alt="%s" loading="eager"></figure>'
                 % (html.escape(lead["image"]), html.escape(lead["title"]))) if lead["image"] else ""

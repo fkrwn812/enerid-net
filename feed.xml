@@ -7,6 +7,14 @@
   <language>en</language>
   <atom:link href="https://enerid.net/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Dubai&#x27;s 2.485-Cent Solar-Plus-Storage Tariff Sets a Record for Firm Solar</title>
+    <link>https://enerid.net/posts/dewa-solar-plus-storage-record-2-485-cents.html</link>
+    <guid>https://enerid.net/posts/dewa-solar-plus-storage-record-2-485-cents.html</guid>
+    <pubDate>Thu, 31 Dec 2026 09:00:00 +0000</pubDate>
+    <category>Global Brief</category>
+    <description>DEWA named Masdar preferred bidder for 3,200 MW of solar paired with 9,600 MWh of batteries at 2.485 US cents per kWh, the lowest levelised cost DEWA claims for an integrated solar-plus-storage project at this scale. The record prices evening power in the Gulf, in the same month battery prices rose.</description>
+  </item>
+  <item>
     <title>SBTi&#x27;s 1 February 2027 Deadline Rewrites the Corporate PPA Rulebook</title>
     <link>https://enerid.net/posts/sbti-cnzs-v2-ppa-deadline-deliverability-regions.html</link>
     <guid>https://enerid.net/posts/sbti-cnzs-v2-ppa-deadline-deliverability-regions.html</guid>
@@ -157,14 +165,6 @@
     <pubDate>Sat, 12 Dec 2026 09:00:00 +0000</pubDate>
     <category>Solar &amp; Tech</category>
     <description>Global turnkey energy storage prices fell 9 per cent in 2026 to $109/kWh, a sharp slowdown from 31 per cent a year earlier. Rising battery rack costs and localisation rules have opened a threefold price gap between China and the United States.</description>
-  </item>
-  <item>
-    <title>Data Centres Are Rewriting the Clean-Power Contract</title>
-    <link>https://enerid.net/posts/data-centre-demand-corporate-ppa-market.html</link>
-    <guid>https://enerid.net/posts/data-centre-demand-corporate-ppa-market.html</guid>
-    <pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
-    <category>PPA &amp; RE100</category>
-    <description>BloombergNEF expects data-centre electricity use to more than double by 2030. The procurement that follows will not look like the corporate PPAs of the past decade.</description>
   </item>
 </channel>
 </rss>
