@@ -12,7 +12,7 @@ figures:
   - "2.485 US cents/kWh | Record-low levelised tariff for DEWA's seventh phase: 3,200 MW of solar integrated with 1,600 MW / 9,600 MWh of batteries"
   - "53% | Premium over DEWA's sixth phase, a solar-only 1,800 MW project awarded at 1.62154 cents/kWh in 2023"
   - "9,600 MWh | Battery capacity at six hours, equal to three hours of the solar plant's output at full rating"
-  - "$2.98 billion | Total investment under the independent power producer model, about $0.93 per watt of solar capacity with storage included"
+  - "$2.98 billion | Total investment under the independent power producer model, or about $0.93 per watt of solar capacity with storage included (ENERiD calculation from DEWA figures)"
   - "108 GW | Battery storage capacity added worldwide in 2025, 40% more than in 2024, according to the IEA"
 sources:
   - "Dubai Electricity and Water Authority, DEWA sets new global record for lowest PV and BESS electricity cost, selects preferred bidder for seventh phase of Mohammed bin Rashid Al Maktoum Solar Park, 10 December 2026 | https://www.dewa.gov.ae/en/about-us/media-publications/latest-news/2026/12/dewa-sets-new-global-record-for-lowest-pv"
@@ -31,6 +31,7 @@ sources:
   - "pv magazine Global, Abu Dhabi lifts 2035 solar target to 35 GW, sets 15 GW storage goal, 23 September 2026 | https://www.pv-magazine.com/2026/09/23/abu-dhabi-lifts-2035-solar-target-to-35-gw-sets-15-gw-storage-goal/"
   - "Rystad Energy, Looking ahead: Energy predictions for 2027, 9 December 2026 | https://www.rystadenergy.com/news/energy-predictions-for-2027"
   - "International Energy Agency, Global Energy Review 2026: Technology – Battery storage, 2026 | https://www.iea.org/reports/global-energy-review-2026/technology-battery-storage"
+  - "pv magazine USA, Global battery additions reached 108 GW in 2025, according to IEA, 3 June 2026 | https://pv-magazine-usa.com/2026/06/03/global-battery-additions-reached-108-gw-in-2025-according-to-iea/"
   - "BloombergNEF, Battery Pack Prices Rise 5% to $117 per Kilowatt-Hour, as Storage Demand and Policy Changes Push Up Costs, 1 December 2026 | https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/"
   - "IRENA, Renewable Power Generation Costs in 2024, July 2025 | https://www.irena.org/-/media/files/irena/agency/publication/2025/jul/irena_tec_rpgc_in_2024_2025.pdf"
 ---
@@ -54,7 +55,7 @@ The park's 950 MW fourth phase, 700 MW of concentrated solar power and 250 MW of
 | Battery | none | 1,600 MW / 9,600 MWh, six hours |
 | Levelised tariff | 1.62154 US cents/kWh | 2.485 US cents/kWh |
 | Investment | up to AED 5.51 billion (about $1.5 billion) | $2.98 billion (AED 11 billion) |
-| Per watt of solar | about $0.83 | about $0.93 |
+| Per watt of solar (calculated) | about $0.83 | about $0.93 |
 | Developer | Masdar | Masdar, preferred bidder |
 
 ## What the solar-plus-storage tariff does and does not include
