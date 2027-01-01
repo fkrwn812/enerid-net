@@ -7,6 +7,14 @@
   <language>en</language>
   <atom:link href="https://enerid.net/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Sodium-Ion Storage Reaches the Grid at Twice the Price of LFP</title>
+    <link>https://enerid.net/posts/sodium-ion-battery-storage-catl-first-shipments-lfp-price-gap.html</link>
+    <guid>https://enerid.net/posts/sodium-ion-battery-storage-catl-first-shipments-lfp-price-gap.html</guid>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0000</pubDate>
+    <category>Solar &amp; Tech</category>
+    <description>CATL shipped the first batch-produced sodium-ion storage systems in December to a 100 MW/400 MWh hybrid plant in Hebei, winning 10 MW of it at about $152/kWh against $76/kWh for Envision&#x27;s LFP in the same tender. Sodium-ion supply agreements now exceed 70 GWh, but field data a lender can underwrite is still missing.</description>
+  </item>
+  <item>
     <title>Dubai&#x27;s 2.485-Cent Solar-Plus-Storage Tariff Sets a Record for Firm Solar</title>
     <link>https://enerid.net/posts/dewa-solar-plus-storage-record-2-485-cents.html</link>
     <guid>https://enerid.net/posts/dewa-solar-plus-storage-record-2-485-cents.html</guid>
@@ -157,14 +165,6 @@
     <pubDate>Sun, 13 Dec 2026 09:00:00 +0000</pubDate>
     <category>Policy &amp; Grid</category>
     <description>EU energy ministers have backed replacing first-come, first-served grid access with a first-ready rule, days after Britain&#x27;s system operator connected its first projects under a cleared 130GW pipeline.</description>
-  </item>
-  <item>
-    <title>Battery Storage Costs Are Still Falling, Just Not Where You Build</title>
-    <link>https://enerid.net/posts/battery-storage-cost-slowdown-regional-gap-2026.html</link>
-    <guid>https://enerid.net/posts/battery-storage-cost-slowdown-regional-gap-2026.html</guid>
-    <pubDate>Sat, 12 Dec 2026 09:00:00 +0000</pubDate>
-    <category>Solar &amp; Tech</category>
-    <description>Global turnkey energy storage prices fell 9 per cent in 2026 to $109/kWh, a sharp slowdown from 31 per cent a year earlier. Rising battery rack costs and localisation rules have opened a threefold price gap between China and the United States.</description>
   </item>
 </channel>
 </rss>
