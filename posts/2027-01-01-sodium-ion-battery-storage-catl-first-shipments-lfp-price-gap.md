@@ -85,3 +85,7 @@ The gaps are the ones storage financiers screen for. Sodium-ion has no decade of
 - Wood Mackenzie's timeline: module and system parity after 2030, with 2030 to 2035 decisive.
 
 Sodium-ion is now a product with an invoice rather than a projection. The invoice, for now, is twice as large.
+
+---
+
+*Video briefing: watch the latest market shorts on the [ENERiD Insights YouTube channel](https://www.youtube.com/@eneridinsights). Today's short: [Sodium-ion storage ships at $152/kWh, twice LFP's price](https://www.youtube.com/shorts/4PE4k0Yd-cU). Related short: [Battery storage costs slow to a 9% drop in 2026](https://www.youtube.com/shorts/_CboWaCf1Ac).*
