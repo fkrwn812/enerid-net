@@ -100,4 +100,4 @@ The reformed queue was built to be smaller than what it replaced. At 381.4 GW it
 
 ---
 
-*Video briefing: watch the latest market shorts on the [ENERiD Insights YouTube channel](https://www.youtube.com/@eneridinsights). Related short: [Europe Ends First-Come Grid Queues](https://www.youtube.com/shorts/PFzg8_0l304).*
+*Video briefing: watch the latest market shorts on the [ENERiD Insights YouTube channel](https://www.youtube.com/@eneridinsights). Today's short: [Britain halts 238 GW of post-2030 grid offers](https://www.youtube.com/shorts/b9aCPfu8Cpg). Related short: [Europe Ends First-Come Grid Queues](https://www.youtube.com/shorts/PFzg8_0l304).*
