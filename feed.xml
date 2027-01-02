@@ -7,6 +7,14 @@
   <language>en</language>
   <atom:link href="https://enerid.net/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>UK Grid Connection Queue: Britain Halts 238 GW of Post-2030 Offers</title>
+    <link>https://enerid.net/posts/uk-grid-connection-queue-reset-gate-2-phase-2.html</link>
+    <guid>https://enerid.net/posts/uk-grid-connection-queue-reset-gate-2-phase-2.html</guid>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0000</pubDate>
+    <category>Policy &amp; Grid</category>
+    <description>On 18 December the energy secretary told NESO and the network companies to stop issuing Gate 2 Phase 2 connection offers, the part of the reformed UK grid connection queue covering 2031 to 2035. It holds 238 GW, or 62 per cent of the pipeline, including 48.7 GW of batteries and 86.7 GW of transmission-connected demand. Offers for connection by 2030 stand.</description>
+  </item>
+  <item>
     <title>Sodium-Ion Storage Reaches the Grid at Twice the Price of LFP</title>
     <link>https://enerid.net/posts/sodium-ion-battery-storage-catl-first-shipments-lfp-price-gap.html</link>
     <guid>https://enerid.net/posts/sodium-ion-battery-storage-catl-first-shipments-lfp-price-gap.html</guid>
@@ -157,14 +165,6 @@
     <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
     <category>PPA &amp; RE100</category>
     <description>A new LevelTen Energy survey shows US solar PPA prices jump 32% without federal tax credits, and developers say contracts must be signed by the end of 2028 to meet the 2030 placed-in-service cliff.</description>
-  </item>
-  <item>
-    <title>Europe Calls Time on the First-Come Grid Queue</title>
-    <link>https://enerid.net/posts/europe-calls-time-on-first-come-grid-queue.html</link>
-    <guid>https://enerid.net/posts/europe-calls-time-on-first-come-grid-queue.html</guid>
-    <pubDate>Sun, 13 Dec 2026 09:00:00 +0000</pubDate>
-    <category>Policy &amp; Grid</category>
-    <description>EU energy ministers have backed replacing first-come, first-served grid access with a first-ready rule, days after Britain&#x27;s system operator connected its first projects under a cleared 130GW pipeline.</description>
   </item>
 </channel>
 </rss>
